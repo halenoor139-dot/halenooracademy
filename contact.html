@@ -36,21 +36,36 @@
         extend: {
           colors: {
             emerald: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22',
+              50: '#fbf7ec',
+              100: '#f4ebd0',
+              200: '#e6d6a8',
+              300: '#d4b872',
+              400: '#e6b842',
+              500: '#c9962b',
+              600: '#b88318',
+              700: '#1f2530',
+              800: '#151921',
+              900: '#0e1116',
+              950: '#07090c',
+            },
+            amber: {
+              50: '#fdfaf0',
+              100: '#fbf0cf',
+              200: '#f6df9e',
+              300: '#f3cf6c',
+              400: '#e6b842',
+              500: '#d4a024',
+              600: '#b58214',
+              700: '#8f6410',
+              800: '#704e10',
+              900: '#593e0e',
             },
             gold: {
-              300: '#fde68a',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
+              300: '#f3cf6c',
+              400: '#e6b842',
+              500: '#d4a024',
+              600: '#b58214',
+              700: '#8f6410',
             }
           },
           fontFamily: {
@@ -64,46 +79,36 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-[#faf9f5] text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+<body class="bg-[#faf8f3] text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- Top Announcement Bar -->
-  <div class="bg-emerald-950 text-emerald-200 border-b border-emerald-900/60 text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
-      <div class="flex items-center gap-4 flex-wrap justify-center">
-        <a href="tel:03208040672" class="flex items-center gap-1.5 hover:text-amber-400 transition">
-          <i class="fa-solid fa-phone text-amber-400 text-xs"></i>
-          <span>Call: 0320 8040672</span>
-        </a>
-        <span class="hidden sm:inline text-emerald-700">•</span>
-        <a href="https://wa.me/923208040672" target="_blank" class="flex items-center gap-1.5 hover:text-amber-400 transition">
-          <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-          <span>WhatsApp: +92 320 8040672</span>
-        </a>
-        <span class="hidden sm:inline text-emerald-700">•</span>
-        <a href="mailto:info@halenoorquran.com" class="flex items-center gap-1.5 hover:text-amber-400 transition">
-          <i class="fa-regular fa-envelope text-emerald-400"></i>
+  <div class="bg-emerald-950 text-emerald-200 border-b border-amber-500/20 text-xs py-2 px-3 sm:px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-3 flex-wrap justify-center">
+        <a href="mailto:info@halenoorquran.com" class="flex items-center gap-1.5 hover:text-amber-300 transition">
+          <i class="fa-regular fa-envelope text-amber-400"></i>
           <span>info@halenoorquran.com</span>
         </a>
       </div>
-      <div class="text-amber-300 font-medium">
+      <div class="text-amber-300 font-medium text-center">
         ✨ 24/7 Academic Support for Overseas Parents
       </div>
     </div>
   </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-500/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 h-16 sm:h-20">
         
-        <a href="index.html" class="flex items-center gap-3">
-          <img src="assets/images/logo.png" alt="Hale Noor Logo" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full object-cover shadow-md border-2 border-amber-400/50">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-2xl font-black tracking-tight text-emerald-950">Hale Noor</span>
-              <span class="text-xs px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-semibold border border-amber-300">ACADEMY</span>
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 lg:flex-none lg:shrink-0">
+          <img src="assets/images/logo.png" alt="Hale Noor Logo" class="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full object-cover shadow-md border-2 border-amber-400/70">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-xl lg:text-2xl font-black tracking-tight text-emerald-950 leading-none whitespace-nowrap">Hale Noor</span>
+              <span class="text-[9px] sm:text-xs px-1.5 sm:px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-semibold border border-amber-300 leading-none shrink-0">ACADEMY</span>
             </div>
-            <div class="text-[11px] font-medium tracking-wider uppercase text-emerald-700">Online Quran Academy</div>
+            <div class="text-[10px] sm:text-[11px] font-medium tracking-wide sm:tracking-wider uppercase text-amber-700 truncate mt-0.5">Online Quran Academy</div>
           </div>
         </a>
 

@@ -56,21 +56,36 @@
         extend: {
           colors: {
             emerald: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22',
+              50: '#fbf7ec',
+              100: '#f4ebd0',
+              200: '#e6d6a8',
+              300: '#d4b872',
+              400: '#e6b842',
+              500: '#c9962b',
+              600: '#b88318',
+              700: '#1f2530',
+              800: '#151921',
+              900: '#0e1116',
+              950: '#07090c',
+            },
+            amber: {
+              50: '#fdfaf0',
+              100: '#fbf0cf',
+              200: '#f6df9e',
+              300: '#f3cf6c',
+              400: '#e6b842',
+              500: '#d4a024',
+              600: '#b58214',
+              700: '#8f6410',
+              800: '#704e10',
+              900: '#593e0e',
             },
             gold: {
-              300: '#fde68a',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
+              300: '#f3cf6c',
+              400: '#e6b842',
+              500: '#d4a024',
+              600: '#b58214',
+              700: '#8f6410',
             }
           },
           fontFamily: {
@@ -93,36 +108,26 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-stone-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+<body class="bg-[#faf8f3] text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- ================= TOP NOTICE BAR ================= -->
-  <div class="bg-emerald-950 text-white text-xs sm:text-sm py-2 px-4 border-b border-emerald-800/60 sticky top-0 z-50">
+  <div class="bg-emerald-950 text-white text-xs sm:text-sm py-2 px-3 sm:px-4 border-b border-amber-500/20">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
       <!-- Announcement -->
-      <div class="flex items-center gap-2 text-center md:text-left">
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40" data-i18n="top_announcement">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2 text-center md:text-left">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/35" data-i18n="top_announcement">
           <i class="fa-solid fa-moon mr-1.5 text-xs text-amber-300"></i> New Admissions
         </span>
-        <span class="text-emerald-100 font-medium" data-i18n="top_announcement_text">
+        <span class="text-emerald-200 font-medium text-[11px] sm:text-xs" data-i18n="top_announcement_text">
           Start Your <strong>3-Day Free Trial</strong> Today! Male &amp; Female Certified Tutors Available.
         </span>
       </div>
 
-      <!-- Quick Contact, Currency Switcher & Language Switcher -->
-      <div class="flex items-center gap-3 sm:gap-4 text-xs">
-        <a href="tel:03208040672" class="flex items-center gap-1.5 text-amber-300 hover:text-white transition">
-          <i class="fa-solid fa-phone text-amber-400 text-xs"></i>
-          <span data-i18n="top_call">Call: 0320 8040672</span>
-        </a>
-        <span class="text-emerald-800 hidden sm:inline">|</span>
-        <a href="https://wa.me/923208040672?text=Assalamu%20Alaikum%20Hale%20Noor%20Academy%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" class="flex items-center gap-1.5 text-emerald-300 hover:text-white transition">
-          <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-          <span data-i18n="top_whatsapp">WhatsApp: +92 320 8040672</span>
-        </a>
-        <span class="text-emerald-800 hidden sm:inline">|</span>
-        <div class="flex items-center gap-1">
-          <label for="top-currency-select" class="text-emerald-300 hidden sm:inline"><i class="fa-solid fa-globe mr-1"></i><span data-i18n="top_currency">Currency:</span></label>
-          <select id="top-currency-select" class="currency-selector bg-emerald-900 text-amber-300 font-bold text-xs py-1 px-2 rounded border border-emerald-700 focus:outline-none focus:ring-1 focus:ring-amber-400">
+      <!-- Currency Switcher & Language Switcher -->
+      <div class="flex items-center gap-2.5 sm:gap-3 text-xs shrink-0">
+        <div class="flex items-center gap-1.5">
+          <label for="top-currency-select" class="text-emerald-300 hidden sm:inline"><i class="fa-solid fa-globe mr-1 text-amber-400"></i><span data-i18n="top_currency">Currency:</span></label>
+          <select id="top-currency-select" class="currency-selector bg-emerald-900 text-amber-300 font-bold text-xs py-1 px-2 rounded-lg border border-amber-500/30 focus:outline-none focus:ring-1 focus:ring-amber-400">
             <option value="USD">USD ($)</option>
             <option value="GBP">GBP (£)</option>
             <option value="CAD">CAD (C$)</option>
@@ -133,77 +138,77 @@
             <option value="SAR">SAR</option>
           </select>
         </div>
-        <span class="text-emerald-800 hidden sm:inline">|</span>
+        <span class="text-amber-500/30">|</span>
         <!-- Top Language Selector -->
-        <div class="lang-switcher-wrap flex items-center bg-emerald-900/90 rounded border border-emerald-700/80 p-0.5 text-xs font-bold select-none">
-          <button type="button" class="lang-btn lang-btn-en px-2 py-0.5 rounded text-[11px] text-emerald-200 transition" data-lang="en">EN</button>
-          <button type="button" class="lang-btn lang-btn-ur px-2 py-0.5 rounded text-[11px] font-arabic text-emerald-200 transition" data-lang="ur">اردو</button>
+        <div class="lang-switcher-wrap flex items-center bg-emerald-900/90 rounded-lg border border-amber-500/30 p-0.5 text-xs font-bold select-none">
+          <button type="button" class="lang-btn lang-btn-en px-2 py-0.5 rounded-md text-[11px] text-emerald-200 transition" data-lang="en">EN</button>
+          <button type="button" class="lang-btn lang-btn-ur px-2 py-0.5 rounded-md text-[11px] font-arabic text-emerald-200 transition" data-lang="ur">اردو</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ================= MAIN HEADER / NAVBAR ================= -->
-  <header class="bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-100 sticky top-[37px] z-40 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+  <header class="bg-white/95 backdrop-blur-md shadow-sm border-b border-amber-500/20 sticky top-0 z-40 transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 xl:gap-4">
       
       <!-- Logo Branding -->
-      <a href="#" class="flex items-center gap-3 group">
-        <img src="assets/images/logo.png" alt="Hale Noor Online Quran Academy Logo" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full object-cover shadow-md shadow-emerald-950/20 border-2 border-amber-400/50 group-hover:scale-105 transition-transform">
-        <div>
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-none xl:shrink-0">
+        <img src="assets/images/logo.png" alt="Hale Noor Online Quran Academy Logo" class="w-11 h-11 sm:w-12 sm:h-12 2xl:w-14 2xl:h-14 shrink-0 rounded-full object-cover shadow-md shadow-black/25 border-2 border-amber-400/70 group-hover:scale-105 transition-transform">
+        <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="text-2xl font-extrabold tracking-tight text-emerald-950 font-sans">HALE NOOR</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300">ONLINE</span>
+            <span class="text-base sm:text-xl 2xl:text-2xl font-extrabold tracking-tight text-emerald-950 font-sans leading-none whitespace-nowrap">HALE NOOR</span>
+            <span class="text-[9px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold border border-amber-300 leading-none shrink-0">ONLINE</span>
           </div>
-          <p class="text-[11px] font-semibold text-emerald-700 tracking-wider uppercase">Quran Academy &bull; <span class="font-arabic font-normal text-xs text-amber-700">هالة نور أكاديمية القرآن</span></p>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-amber-700 tracking-wide sm:tracking-wider uppercase leading-tight mt-0.5 truncate whitespace-nowrap">Quran Academy <span class="hidden 2xl:inline">&bull; <span class="font-arabic font-normal text-xs text-amber-700">هالة نور أكاديمية القرآن</span></span></p>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-        <a href="#courses" class="hover:text-emerald-700 transition" data-i18n="nav_courses">Courses</a>
-        <a href="#why-us" class="hover:text-emerald-700 transition" data-i18n="nav_why_us">Why Choose Us</a>
-        <a href="#pricing" class="hover:text-emerald-700 transition" data-i18n="nav_pricing">Fee Plans</a>
-        <a href="#calculator" class="hover:text-emerald-700 transition" data-i18n="nav_calculator">Calculator</a>
-        <a href="#faqs" class="hover:text-emerald-700 transition" data-i18n="nav_faqs">FAQs</a>
-        <a href="#contact" class="hover:text-emerald-700 transition" data-i18n="nav_contact">Contact</a>
-        <a href="/portal.html" class="text-xs px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 hover:bg-amber-100 font-bold transition flex items-center gap-1 border border-amber-300">
+      <nav class="hidden xl:flex items-center gap-3 2xl:gap-5 text-xs 2xl:text-sm font-semibold text-slate-700 whitespace-nowrap">
+        <a href="#courses" class="hover:text-amber-600 transition" data-i18n="nav_courses">Courses</a>
+        <a href="#why-us" class="hover:text-amber-600 transition" data-i18n="nav_why_us">Why Choose Us</a>
+        <a href="#pricing" class="hover:text-amber-600 transition" data-i18n="nav_pricing">Fee Plans</a>
+        <a href="#calculator" class="hover:text-amber-600 transition" data-i18n="nav_calculator">Calculator</a>
+        <a href="#faqs" class="hover:text-amber-600 transition" data-i18n="nav_faqs">FAQs</a>
+        <a href="#contact" class="hover:text-amber-600 transition" data-i18n="nav_contact">Contact</a>
+        <a href="/portal.html" class="text-[11px] 2xl:text-xs px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 hover:bg-amber-100 font-bold transition flex items-center gap-1 border border-amber-300 shrink-0">
           <i class="fa-solid fa-graduation-cap text-[11px] text-amber-600"></i>
           <span>Student / Teacher Portal</span>
         </a>
-        <a href="/admin" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold transition flex items-center gap-1 border border-emerald-200">
-          <i class="fa-solid fa-lock text-[10px]"></i>
+        <a href="/admin" class="text-[11px] 2xl:text-xs px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold transition flex items-center gap-1 border border-emerald-200 shrink-0">
+          <i class="fa-solid fa-lock text-[10px] text-amber-600"></i>
           <span data-i18n="nav_admin_portal">Admin Portal</span>
         </a>
       </nav>
 
       <!-- CTA Buttons & Controls -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Dual Day / Night Mode Segmented Switcher -->
         <div class="theme-toggle-btn flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 cursor-pointer text-xs font-bold transition select-none" role="button" aria-label="Toggle Day / Night Mode" title="Switch Day / Night Mode">
-          <span class="theme-mode-day flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all text-slate-700">
+          <span class="theme-mode-day flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg transition-all text-slate-700">
             <i class="fa-solid fa-sun text-amber-500 text-xs"></i>
             <span class="hidden sm:inline" data-i18n="theme_day">Day</span>
           </span>
-          <span class="theme-mode-night flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all text-slate-700">
-            <i class="fa-solid fa-moon text-amber-400 text-xs"></i>
+          <span class="theme-mode-night flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg transition-all text-slate-700">
+            <i class="fa-solid fa-moon text-amber-500 text-xs"></i>
             <span class="hidden sm:inline" data-i18n="theme_night">Night</span>
           </span>
         </div>
 
-        <!-- Language Switcher (Desktop) -->
-        <div class="hidden sm:flex lang-switcher-wrap items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs font-bold select-none">
+        <!-- Language Switcher (Wide Desktop) -->
+        <div class="hidden 2xl:flex lang-switcher-wrap items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs font-bold select-none">
           <button type="button" class="lang-btn lang-btn-en px-2.5 py-1 rounded-lg transition-all" data-lang="en">English</button>
           <button type="button" class="lang-btn lang-btn-ur px-2.5 py-1 rounded-lg transition-all font-arabic text-xs" data-lang="ur">اردو</button>
         </div>
 
-        <a href="#free-trial" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-emerald-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-400 shadow-md shadow-amber-400/30 transition transform hover:-translate-y-0.5 active:translate-y-0">
+        <a href="#free-trial" class="hidden sm:inline-flex items-center gap-1.5 px-3 2xl:px-4 py-2 rounded-xl text-xs 2xl:text-sm font-bold text-emerald-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-400 shadow-md shadow-amber-400/30 transition transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap">
           <i class="fa-solid fa-graduation-cap"></i>
           <span data-i18n="nav_book_trial">Book Free Trial</span>
         </a>
 
         <!-- Mobile Menu Hamburger -->
-        <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 transition" aria-label="Toggle navigation menu">
+        <button id="mobile-menu-toggle" type="button" class="xl:hidden p-2 rounded-xl text-slate-700 hover:text-amber-700 hover:bg-amber-50 transition" aria-label="Toggle navigation menu">
           <i class="fa-solid fa-bars text-xl"></i>
         </button>
       </div>
@@ -298,16 +303,16 @@
   </div>
 
   <!-- ================= HERO SECTION ================= -->
-  <section id="home" class="relative bg-islamic-pattern text-white overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-28">
-    <!-- Decorative Islamic Arches / Glows -->
-    <div class="absolute -top-32 -right-32 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+  <section id="home" class="relative bg-islamic-pattern text-white overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <!-- Decorative Golden Glows matching Logo -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
       <!-- Holy Hadith / Calligraphy Ribbon -->
       <div class="text-center mb-8">
-        <div class="inline-flex flex-col items-center justify-center p-3 sm:px-6 sm:py-2 rounded-2xl bg-emerald-900/80 border border-emerald-700/60 backdrop-blur-md shadow-lg">
+        <div class="inline-flex flex-col items-center justify-center p-3.5 sm:px-7 sm:py-2.5 rounded-2xl bg-emerald-900/80 border border-amber-400/25 backdrop-blur-md shadow-lg shadow-black/30">
           <p class="font-arabic text-amber-300 text-lg sm:text-2xl leading-relaxed tracking-wide">
             بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </p>
@@ -345,27 +350,27 @@
               <span data-i18n="hero_btn_trial">Book 3 Days Free Trial</span>
             </a>
             
-            <a href="https://wa.me/923208040672?text=Assalamu%20Alaikum%20Hale%20Noor%20Academy%2C%20I%20am%20interested%20in%20online%20Quran%20classes." target="_blank" class="w-full sm:w-auto px-6 py-4 rounded-xl text-base font-bold bg-emerald-800/80 hover:bg-emerald-700/90 text-white border border-emerald-600/80 backdrop-blur-md transition flex items-center justify-center gap-2">
-              <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+            <a href="https://wa.me/923208040672?text=Assalamu%20Alaikum%20Hale%20Noor%20Academy%2C%20I%20am%20interested%20in%20online%20Quran%20classes." target="_blank" class="w-full sm:w-auto px-6 py-4 rounded-xl text-base font-bold bg-emerald-900/90 hover:bg-emerald-800 text-white border border-amber-400/35 backdrop-blur-md transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-[#25D366] text-xl"></i>
               <span data-i18n="hero_btn_whatsapp">WhatsApp Admission Desk</span>
             </a>
           </div>
 
           <!-- Highlight Badges -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto lg:mx-0">
-            <div class="bg-emerald-900/60 border border-emerald-700/40 rounded-xl p-3 text-center">
+            <div class="bg-emerald-900/75 border border-amber-400/20 rounded-xl p-3 text-center backdrop-blur-sm">
               <p class="text-amber-300 font-extrabold text-lg sm:text-xl">500+</p>
               <p class="text-[11px] sm:text-xs text-emerald-200" data-i18n="hero_stat_students">Active Students</p>
             </div>
-            <div class="bg-emerald-900/60 border border-emerald-700/40 rounded-xl p-3 text-center">
+            <div class="bg-emerald-900/75 border border-amber-400/20 rounded-xl p-3 text-center backdrop-blur-sm">
               <p class="text-amber-300 font-extrabold text-lg sm:text-xl">🧕 Female</p>
               <p class="text-[11px] sm:text-xs text-emerald-200" data-i18n="hero_stat_female">Tutors Available</p>
             </div>
-            <div class="bg-emerald-900/60 border border-emerald-700/40 rounded-xl p-3 text-center">
+            <div class="bg-emerald-900/75 border border-amber-400/20 rounded-xl p-3 text-center backdrop-blur-sm">
               <p class="text-amber-300 font-extrabold text-lg sm:text-xl">24 / 7</p>
               <p class="text-[11px] sm:text-xs text-emerald-200" data-i18n="hero_stat_timings">Flexible Timings</p>
             </div>
-            <div class="bg-emerald-900/60 border border-emerald-700/40 rounded-xl p-3 text-center">
+            <div class="bg-emerald-900/75 border border-amber-400/20 rounded-xl p-3 text-center backdrop-blur-sm">
               <p class="text-amber-300 font-extrabold text-lg sm:text-xl">100% Free</p>
               <p class="text-[11px] sm:text-xs text-emerald-200" data-i18n="hero_stat_trial">3-Day Trial Class</p>
             </div>
@@ -416,7 +421,7 @@
                     <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1" data-i18n="form_lbl_phone">WhatsApp / Phone *</label>
                     <div class="relative">
                       <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                        <i class="fa-brands fa-whatsapp text-xs text-emerald-600"></i>
+                        <i class="fa-brands fa-whatsapp text-xs text-[#25D366]"></i>
                       </span>
                       <input type="tel" name="phone" required placeholder="+92 320 8040672" data-i18n-placeholder="form_ph_phone" class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-slate-50">
                     </div>
@@ -529,13 +534,13 @@
   </section>
 
   <!-- ================= FEATURED PROGRAMS SLIDER ================= -->
-  <section class="py-12 bg-emerald-950/20 border-b border-amber-500/15" id="course-slider-section">
+  <section class="py-12 bg-stone-100/80 border-b border-amber-500/20" id="course-slider-section">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Title -->
       <div class="text-center mb-6">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 uppercase tracking-wider">
-          <i class="fa-solid fa-sparkles text-amber-400"></i> <span data-i18n="slider_badge">Featured Course Programs</span>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 uppercase tracking-wider">
+          <i class="fa-solid fa-sparkles text-amber-600"></i> <span data-i18n="slider_badge">Featured Course Programs</span>
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mt-2" data-i18n="slider_heading">
           Explore Our <span class="text-gold-gradient">Specialized Classes</span>
@@ -605,8 +610,8 @@
           <a href="#free-trial" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-emerald-950 font-extrabold text-xs shadow-md transition transform hover:-translate-y-0.5">
             <i class="fa-solid fa-calendar-check mr-1.5"></i> <span data-i18n="slider_btn_trial">Book Free Trial for Selected Course</span>
           </a>
-          <a href="https://wa.me/923208040672?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20enrolling%20in%20your%20Quran%20courses." target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5">
-            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i> <span data-i18n="slider_btn_whatsapp">WhatsApp Coordinator: 0320 8040672</span>
+          <a href="https://wa.me/923208040672?text=Assalam-o-Alaikum!%20I%20am%20interested%20in%20enrolling%20in%20your%20Quran%20courses." target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5 border border-amber-400/30">
+            <i class="fa-brands fa-whatsapp text-[#25D366] text-sm"></i> <span data-i18n="slider_btn_whatsapp">WhatsApp Coordinator: 0320 8040672</span>
           </a>
         </div>
 
@@ -1731,8 +1736,8 @@
             <a href="https://www.instagram.com/halenoor139/?__pwa=1" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-emerald-900 hover:bg-amber-400 hover:text-emerald-950 flex items-center justify-center transition" aria-label="Instagram" title="Instagram">
               <i class="fa-brands fa-instagram text-xs"></i>
             </a>
-            <a href="https://wa.me/923208040672" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-emerald-900 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition" aria-label="WhatsApp" title="WhatsApp">
-              <i class="fa-brands fa-whatsapp text-xs"></i>
+            <a href="https://wa.me/923208040672" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-emerald-900 hover:bg-[#25D366] hover:text-white flex items-center justify-center transition" aria-label="WhatsApp" title="WhatsApp">
+              <i class="fa-brands fa-whatsapp text-xs text-[#25D366]"></i>
             </a>
           </div>
         </div>
@@ -1774,7 +1779,7 @@
               <a href="tel:03208040672" class="hover:text-amber-300 transition">0320 8040672 / +92 320 8040672</a>
             </p>
             <p class="flex items-start gap-2">
-              <i class="fa-brands fa-whatsapp text-emerald-400 mt-0.5 text-sm"></i>
+              <i class="fa-brands fa-whatsapp text-[#25D366] mt-0.5 text-sm"></i>
               <a href="https://wa.me/923208040672" target="_blank" class="hover:text-amber-300 transition">+92 320 8040672 (24/7 WhatsApp)</a>
             </p>
             <p class="flex items-start gap-2">

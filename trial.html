@@ -30,8 +30,34 @@
       theme: {
         extend: {
           colors: {
-            emerald: { 850: '#044e39', 900: '#064e3b', 950: '#022c22' },
-            amber: { 450: '#f59e0b', 550: '#d97706' }
+            emerald: {
+              50: '#fbf7ec',
+              100: '#f4ebd0',
+              200: '#e6d6a8',
+              300: '#d4b872',
+              400: '#e6b842',
+              500: '#c9962b',
+              600: '#b88318',
+              700: '#1f2530',
+              800: '#151921',
+              850: '#11151b',
+              900: '#0e1116',
+              950: '#07090c',
+            },
+            amber: {
+              50: '#fdfaf0',
+              100: '#fbf0cf',
+              200: '#f6df9e',
+              300: '#f3cf6c',
+              400: '#e6b842',
+              450: '#e6b842',
+              500: '#d4a024',
+              550: '#b88318',
+              600: '#b58214',
+              700: '#8f6410',
+              800: '#704e10',
+              900: '#593e0e',
+            }
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
@@ -46,30 +72,28 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-[#faf8f5] text-slate-800 antialiased selection:bg-amber-400 selection:text-emerald-950">
+<body class="bg-[#faf8f3] text-slate-800 antialiased selection:bg-amber-400 selection:text-emerald-950">
 
   <!-- TOP BAR -->
-  <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white text-xs py-2 px-4 border-b border-amber-500/30">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+  <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-white text-xs py-2 px-4 border-b border-amber-500/25">
+    <div class="max-w-7xl mx-auto flex items-center justify-center text-center">
       <span class="text-amber-200">🎁 Special Invitation: Take 3 Full 1-on-1 Quran Classes Without Paying a Penny!</span>
-      <div class="flex items-center gap-3 justify-center">
-        <a href="tel:03208040672" class="text-amber-300 hover:text-white transition flex items-center gap-1 font-semibold">
-          <i class="fa-solid fa-phone text-xs"></i> 0320 8040672
-        </a>
-        <span class="text-emerald-600">•</span>
-        <a href="https://wa.me/923208040672" target="_blank" class="text-emerald-300 hover:text-white transition flex items-center gap-1 font-semibold">
-          <i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp
-        </a>
-      </div>
     </div>
   </div>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-50 glass-header shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <a href="index.html" class="flex items-center gap-3">
-          <img src="assets/images/logo.png" alt="Halenoor Quran Academy" class="h-14 w-auto">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-amber-500/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <img src="assets/images/logo.png" alt="Hale Noor Quran Academy" class="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full object-cover border-2 border-amber-400/70 shadow-md">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-xl font-black tracking-tight text-emerald-950 leading-none whitespace-nowrap">HALE NOOR</span>
+              <span class="text-[9px] sm:text-xs px-1.5 sm:px-2 py-0.5 bg-amber-100 text-amber-900 rounded-full font-bold border border-amber-300 leading-none shrink-0">ONLINE</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-semibold tracking-wide uppercase text-amber-700 truncate mt-0.5">Quran Academy</div>
+          </div>
         </a>
         <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm text-slate-700">
           <a href="index.html" class="hover:text-emerald-700 transition">Home</a>

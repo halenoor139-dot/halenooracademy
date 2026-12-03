@@ -1,14 +1,14 @@
-/* Hale Noor Online Quran Academy - Custom Styles */
+/* Hale Noor Online Quran Academy - Custom Styles (Modern Obsidian & Royal Gold Theme) */
 @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --primary-emerald: #064e3b;
-  --primary-dark: #022c22;
-  --primary-light: #059669;
-  --accent-gold: #d97706;
-  --accent-gold-light: #fbbf24;
-  --accent-gold-dark: #92400e;
-  --bg-cream: #faf9f5;
+  --primary-emerald: #14181f;
+  --primary-dark: #07090c;
+  --primary-light: #e6b842;
+  --accent-gold: #d4a024;
+  --accent-gold-light: #f3cf6c;
+  --accent-gold-dark: #946510;
+  --bg-cream: #faf8f3;
   --text-primary: #0f172a;
   --text-muted: #475569;
 }
@@ -24,34 +24,36 @@ body {
   font-family: 'Amiri', serif;
 }
 
-/* Islamic Geometric Background Pattern */
+/* Modern Obsidian & Golden Horizon Hero Backdrop (Matches Logo) */
 .bg-islamic-pattern {
-  background-color: #064e3b;
-  background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#10b981 0.75px, #064e3b 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
+  background-color: #07090c;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(230, 184, 66, 0.16) 0%, transparent 65%),
+    radial-gradient(circle at 85% 85%, rgba(212, 160, 36, 0.09) 0%, transparent 50%),
+    radial-gradient(rgba(243, 207, 108, 0.14) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
 .bg-pattern-light {
-  background-image: radial-gradient(#059669 0.6px, transparent 0.6px);
+  background-image: radial-gradient(rgba(212, 160, 36, 0.18) 0.65px, transparent 0.65px);
   background-size: 24px 24px;
 }
 
 .bg-gold-gradient {
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
+  background: linear-gradient(135deg, #b88314 0%, #e6b842 50%, #f3cf6c 100%);
 }
 
 .bg-emerald-gradient {
-  background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #065f46 100%);
+  background: linear-gradient(135deg, #07090c 0%, #11151b 60%, #1c212b 100%);
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #b45309 0%, #f59e0b 50%, #d97706 100%);
+  background: linear-gradient(135deg, #b88314 0%, #e6b842 50%, #d4a024 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Islamic Arch & Calligraphy Border Accents */
+/* Modern Glass & Gold-Border Cards */
 .islamic-card {
   border-radius: 1.25rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -65,8 +67,8 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #d97706, #fbbf24, #10b981);
+  height: 3px;
+  background: linear-gradient(90deg, #b88314, #f3cf6c, #d4a024);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -77,14 +79,15 @@ body {
 
 .islamic-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 30px -10px rgba(6, 78, 59, 0.15);
+  border-color: rgba(212, 160, 36, 0.45) !important;
+  box-shadow: 0 22px 36px -12px rgba(7, 9, 12, 0.16), 0 8px 18px -8px rgba(212, 160, 36, 0.18);
 }
 
 /* Calligraphic Badge */
 .quran-verse-box {
-  background: linear-gradient(145deg, #ffffff, #f7fdf9);
-  border: 1px solid #d1fae5;
-  box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.08);
+  background: linear-gradient(145deg, #ffffff, #fbf7ec);
+  border: 1px solid #ecdcb2;
+  box-shadow: 0 10px 25px -5px rgba(184, 131, 20, 0.1);
 }
 
 /* WhatsApp Floating Button Ripple */
@@ -115,14 +118,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f5f1e6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #059669;
+  background: #c9962b;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #047857;
+  background: #a87918;
 }
 
 /* Audio Player Wave Animation */
@@ -141,11 +144,11 @@ body {
 
 /* Tooltip & Micro-badges */
 .gold-glow {
-  box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 28px rgba(230, 184, 66, 0.35);
 }
 
 /* ========================================================
-   NIGHT VISION / DARK THEME SYSTEM
+   NIGHT VISION / DARK THEME SYSTEM (Obsidian & Gold)
    ======================================================== */
 
 /* Smooth Theme Transitions */
@@ -159,109 +162,137 @@ html.theme-transitioning *::after {
 /* Dark Mode Variables */
 html.dark {
   color-scheme: dark;
-  --primary-emerald: #10b981;
-  --primary-dark: #064e3b;
-  --primary-light: #34d399;
-  --accent-gold: #fbbf24;
-  --accent-gold-light: #fde68a;
-  --accent-gold-dark: #d97706;
-  --bg-cream: #061210;
+  --primary-emerald: #e6b842;
+  --primary-dark: #07090c;
+  --primary-light: #f3cf6c;
+  --accent-gold: #e6b842;
+  --accent-gold-light: #f7e1a5;
+  --accent-gold-dark: #b88314;
+  --bg-cream: #07090c;
   --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
+  --text-muted: #9ca3af;
 }
 
 /* Body & Base Background */
 html.dark body {
-  background-color: #061210 !important;
-  color: #e2e8f0 !important;
+  background-color: #07090c !important;
+  color: #e5e7eb !important;
 }
 
 /* Main Header in Night Vision */
 html.dark header {
-  background-color: rgba(6, 18, 16, 0.94) !important;
-  border-bottom-color: rgba(16, 185, 129, 0.2) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  background-color: rgba(10, 13, 18, 0.92) !important;
+  border-bottom-color: rgba(230, 184, 66, 0.22) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
 /* Header Text & Links */
 html.dark header nav a {
-  color: #cbd5e1 !important;
+  color: #d1d5db !important;
 }
 html.dark header nav a:hover {
-  color: #34d399 !important;
+  color: #f3cf6c !important;
 }
 
 /* Mobile Drawer */
 html.dark #mobile-drawer {
-  background-color: #071714 !important;
-  border-left: 1px solid #164e3f !important;
-  color: #f1f5f9 !important;
+  background-color: #0b0e14 !important;
+  border-left: 1px solid rgba(230, 184, 66, 0.25) !important;
+  color: #f3f4f6 !important;
 }
 html.dark #mobile-drawer .border-b,
 html.dark #mobile-drawer .border-t {
-  border-color: #164e3f !important;
+  border-color: rgba(230, 184, 66, 0.18) !important;
 }
 html.dark .mobile-nav-link {
-  color: #e2e8f0 !important;
+  color: #e5e7eb !important;
 }
 html.dark .mobile-nav-link:hover {
-  background-color: #0e2e26 !important;
-  color: #34d399 !important;
+  background-color: #161b24 !important;
+  color: #f3cf6c !important;
 }
 
 /* Section Background Overrides */
 html.dark .bg-white {
-  background-color: #0c1f1b !important;
+  background-color: #0f131a !important;
 }
 html.dark .bg-stone-50,
 html.dark .bg-slate-50,
 html.dark .bg-gray-50,
 html.dark .bg-\[\#faf9f5\],
-html.dark [class*="bg-[#faf9f5]"] {
-  background-color: #061210 !important;
+html.dark .bg-\[\#faf8f5\],
+html.dark [class*="bg-[#faf9f5]"],
+html.dark [class*="bg-[#faf8f5]"] {
+  background-color: #07090c !important;
 }
-html.dark .bg-stone-100\/70 {
-  background-color: #081714 !important;
+html.dark .bg-stone-100\/70,
+html.dark .bg-stone-100\/80 {
+  background-color: #0b0e14 !important;
+}
+html.dark #course-slider-section {
+  background-color: #0b0e14 !important;
+  border-color: rgba(230, 184, 66, 0.18) !important;
 }
 html.dark [class*="bg-gradient-to-b from-white"] {
-  background: linear-gradient(to bottom, #081714, #0e2a23, #061210) !important;
-  border-bottom-color: #164e3f !important;
+  background: linear-gradient(to bottom, #0a0d12, #121720, #07090c) !important;
+  border-bottom-color: rgba(230, 184, 66, 0.22) !important;
 }
 
 /* Light Accent Backgrounds in Night Vision */
 html.dark .bg-emerald-50,
 html.dark .bg-emerald-50\/40,
+html.dark .bg-emerald-50\/50,
 html.dark .bg-emerald-50\/70 {
-  background-color: #0e2a23 !important;
-  border-color: #174d3f !important;
+  background-color: #161b24 !important;
+  border-color: rgba(230, 184, 66, 0.22) !important;
 }
 html.dark .bg-emerald-100 {
-  background-color: #133a30 !important;
-  border-color: #1e5a4a !important;
-  color: #a7f3d0 !important;
+  background-color: #1e232e !important;
+  border-color: rgba(230, 184, 66, 0.28) !important;
+  color: #f3cf6c !important;
+}
+html.dark .bg-amber-50 {
+  background-color: #1e1910 !important;
+  border-color: rgba(230, 184, 66, 0.3) !important;
+  color: #f7e1a5 !important;
 }
 html.dark .bg-amber-100 {
-  background-color: #2b220c !important;
-  border-color: #524017 !important;
-  color: #fde68a !important;
+  background-color: #292112 !important;
+  border-color: #5c4619 !important;
+  color: #f7e1a5 !important;
 }
 html.dark .bg-blue-100 {
-  background-color: #0f243d !important;
-  border-color: #1e4570 !important;
+  background-color: #132238 !important;
+  border-color: #24406b !important;
   color: #bfdbfe !important;
 }
 html.dark .bg-purple-100 {
-  background-color: #27143a !important;
-  border-color: #4f2575 !important;
+  background-color: #231533 !important;
+  border-color: #462869 !important;
   color: #e9d5ff !important;
 }
+html.dark .bg-slate-100 {
+  background-color: #151922 !important;
+  border-color: rgba(230, 184, 66, 0.16) !important;
+}
 
-/* Deep Emerald Sections Stay Rich with subtle nocturnal sheen */
+/* Deep Obsidian Sections Stay Rich */
 html.dark .bg-emerald-950 {
-  background-color: #041410 !important;
+  background-color: #05070a !important;
 }
 html.dark .bg-emerald-900 {
-  background-color: #07221b !important;
+  background-color: #0d1118 !important;
+}
+html.dark #courses button.bg-emerald-700,
+html.dark #pricing a.bg-emerald-800,
+html.dark #about a.bg-emerald-800,
+html.dark #free-trial button[type="submit"] {
+  background: linear-gradient(135deg, #d4a024 0%, #e6b842 100%) !important;
+  color: #07090c !important;
+  border-color: #f3cf6c !important;
+}
+html.dark #free-trial button[type="submit"] i {
+  color: #07090c !important;
 }
 
 /* Card Surface Treatments */
@@ -269,22 +300,23 @@ html.dark .islamic-card,
 html.dark #pricing .bg-white,
 html.dark #why-us .bg-stone-50,
 html.dark .faq-item {
-  background-color: #0c1f1b !important;
-  border-color: #164e3f !important;
+  background-color: #0f131a !important;
+  border-color: rgba(230, 184, 66, 0.18) !important;
 }
 html.dark .islamic-card:hover {
-  border-color: #10b981 !important;
-  box-shadow: 0 16px 32px -8px rgba(16, 185, 129, 0.25) !important;
+  border-color: #e6b842 !important;
+  box-shadow: 0 18px 36px -8px rgba(230, 184, 66, 0.18) !important;
 }
 
 html.dark .quran-verse-box {
-  background: linear-gradient(145deg, #0d2922, #071714) !important;
-  border-color: #165343 !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+  background: linear-gradient(145deg, #131822, #0b0e14) !important;
+  border-color: rgba(230, 184, 66, 0.25) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55) !important;
 }
 
 /* Text Colors in Dark Mode */
 html.dark .text-slate-900,
+html.dark .text-slate-950,
 html.dark .text-slate-800,
 html.dark .text-gray-900,
 html.dark .text-emerald-950 {
@@ -303,17 +335,17 @@ html.dark .text-gray-500 {
 }
 html.dark .text-emerald-800,
 html.dark .text-emerald-900 {
-  color: #6ee7b7 !important;
+  color: #f3cf6c !important;
 }
 html.dark .text-emerald-700 {
-  color: #34d399 !important;
+  color: #e6b842 !important;
 }
 html.dark .text-amber-800,
 html.dark .text-amber-900 {
-  color: #fbbf24 !important;
+  color: #f7e1a5 !important;
 }
 html.dark .text-amber-700 {
-  color: #f59e0b !important;
+  color: #e6b842 !important;
 }
 
 /* Borders in Dark Mode */
@@ -325,7 +357,7 @@ html.dark .border-stone-200,
 html.dark .border-stone-200\/80,
 html.dark .border-emerald-100,
 html.dark .border-emerald-200 {
-  border-color: #164e3f !important;
+  border-color: rgba(230, 184, 66, 0.18) !important;
 }
 
 /* Form Inputs, Selects, Radio Cards */
@@ -334,62 +366,62 @@ html.dark input[type="email"],
 html.dark input[type="tel"],
 html.dark select,
 html.dark textarea {
-  background-color: #071714 !important;
-  border-color: #1c5545 !important;
+  background-color: #0b0e14 !important;
+  border-color: rgba(230, 184, 66, 0.28) !important;
   color: #f8fafc !important;
 }
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #64748b !important;
+  color: #6b7280 !important;
 }
 html.dark select option {
-  background-color: #071714 !important;
+  background-color: #0b0e14 !important;
   color: #f8fafc !important;
 }
 html.dark input:focus,
 html.dark select:focus,
 html.dark textarea:focus {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35) !important;
+  border-color: #e6b842 !important;
+  box-shadow: 0 0 0 2px rgba(230, 184, 66, 0.3) !important;
 }
 html.dark label {
-  color: #cbd5e1 !important;
+  color: #d1d5db !important;
 }
 html.dark .cursor-pointer:hover {
-  background-color: #0e2a23 !important;
+  background-color: #161b24 !important;
 }
 
 /* FAQ Accordion in Night Vision */
 html.dark .faq-header:hover {
-  background-color: #102923 !important;
+  background-color: #151a23 !important;
 }
 html.dark .faq-content {
-  border-top-color: #164e3f !important;
+  border-top-color: rgba(230, 184, 66, 0.18) !important;
   color: #cbd5e1 !important;
 }
 
 /* Modals */
 html.dark #syllabus-modal .bg-white,
 html.dark #success-modal .bg-white {
-  background-color: #081a16 !important;
-  border: 1px solid #165343 !important;
+  background-color: #0e1218 !important;
+  border: 1px solid rgba(230, 184, 66, 0.3) !important;
   color: #f8fafc !important;
 }
 html.dark #syllabus-modal .bg-stone-50,
 html.dark #success-modal .bg-stone-50 {
-  background-color: #051310 !important;
-  border-color: #164e3f !important;
+  background-color: #090c10 !important;
+  border-color: rgba(230, 184, 66, 0.2) !important;
 }
 
 /* Custom Scrollbar for Night Vision */
 html.dark ::-webkit-scrollbar-track {
-  background: #061210;
+  background: #07090c;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #059669;
+  background: #b88314;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #e6b842;
 }
 
 /* ========================================================
@@ -400,12 +432,12 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background-color: #f8fafc;
-  color: #1e293b;
-  border: 1px solid #e2e8f0;
+  gap: 0.35rem;
+  background-color: #f4f1ea;
+  color: #14181f;
+  border: 1px solid #e2d8be;
   border-radius: 0.75rem;
-  padding: 0.5rem 0.85rem;
+  padding: 0.25rem;
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
@@ -415,11 +447,11 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 }
 
 .theme-toggle-btn:hover {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #064e3b;
+  background-color: #efe9d8;
+  border-color: #d4a024;
+  color: #07090c;
   transform: translateY(-1px);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 10px -2px rgba(212, 160, 36, 0.2);
 }
 
 .theme-toggle-btn:active {
@@ -440,17 +472,17 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 
 /* Dark Mode Appearance for Toggle Button */
 html.dark .theme-toggle-btn {
-  background-color: #0c231e !important;
-  color: #fde68a !important;
-  border-color: #1a5647 !important;
-  box-shadow: 0 0 15px rgba(251, 191, 36, 0.15) !important;
+  background-color: #131720 !important;
+  color: #f7e1a5 !important;
+  border-color: rgba(230, 184, 66, 0.3) !important;
+  box-shadow: 0 0 15px rgba(230, 184, 66, 0.14) !important;
 }
 
 html.dark .theme-toggle-btn:hover {
-  background-color: #11332c !important;
-  border-color: #34d399 !important;
+  background-color: #1a202c !important;
+  border-color: #e6b842 !important;
   color: #ffffff !important;
-  box-shadow: 0 0 20px rgba(52, 211, 153, 0.3) !important;
+  box-shadow: 0 0 20px rgba(230, 184, 66, 0.28) !important;
 }
 
 /* Floating Night Vision Button (Bottom Left) */
@@ -465,8 +497,8 @@ html.dark .theme-toggle-btn:hover {
   padding: 0.75rem 1.1rem;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.95);
-  color: #064e3b;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #14181f;
+  border: 1px solid rgba(212, 160, 36, 0.38);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(12px);
   cursor: pointer;
@@ -479,8 +511,8 @@ html.dark .theme-toggle-btn:hover {
 .floating-theme-toggle:hover {
   background-color: #ffffff;
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 15px 30px -5px rgba(6, 78, 59, 0.25);
-  border-color: #10b981;
+  box-shadow: 0 15px 30px -5px rgba(212, 160, 36, 0.28);
+  border-color: #d4a024;
 }
 
 .floating-theme-toggle:active {
@@ -488,17 +520,17 @@ html.dark .theme-toggle-btn:hover {
 }
 
 html.dark .floating-theme-toggle {
-  background-color: rgba(12, 35, 30, 0.92) !important;
-  color: #fde68a !important;
-  border-color: rgba(52, 211, 153, 0.35) !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 18px rgba(16, 185, 129, 0.2) !important;
+  background-color: rgba(15, 19, 26, 0.92) !important;
+  color: #f7e1a5 !important;
+  border-color: rgba(230, 184, 66, 0.38) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 18px rgba(230, 184, 66, 0.2) !important;
 }
 
 html.dark .floating-theme-toggle:hover {
-  background-color: #11332c !important;
-  border-color: #34d399 !important;
+  background-color: #1a202c !important;
+  border-color: #f3cf6c !important;
   color: #ffffff !important;
-  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.6), 0 0 25px rgba(52, 211, 153, 0.35) !important;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.7), 0 0 25px rgba(230, 184, 66, 0.35) !important;
 }
 
 /* Pulsing Badge on Night Vision Button */
@@ -509,12 +541,12 @@ html.dark .floating-theme-toggle:hover {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background-color: #f59e0b;
+  background-color: #e6b842;
 }
 
 html.dark .night-vision-pulse {
-  background-color: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background-color: #f3cf6c;
+  box-shadow: 0 0 8px #f3cf6c;
 }
 
 @media (max-width: 640px) {
@@ -534,17 +566,6 @@ html.dark .night-vision-pulse {
    DUAL DAY / NIGHT SEGMENTED SWITCHER & LANGUAGE SWITCHER
    ======================================================== */
 
-.theme-toggle-btn {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  transition: all 0.25s ease;
-}
-
-html.dark .theme-toggle-btn {
-  background-color: #0b221d !important;
-  border-color: #174e40 !important;
-}
-
 .theme-mode-day,
 .theme-mode-night {
   cursor: pointer;
@@ -556,43 +577,43 @@ html.dark .theme-toggle-btn {
 
 .theme-mode-day:hover,
 .theme-mode-night:hover {
-  color: #064e3b;
+  color: #07090c;
 }
 
 html.dark .theme-mode-day,
 html.dark .theme-mode-night {
-  color: #94a3b8;
+  color: #9ca3af;
 }
 
 html.dark .theme-mode-day:hover,
 html.dark .theme-mode-night:hover {
-  color: #34d399;
+  color: #f3cf6c;
 }
 
 .theme-mode-day.active-mode {
   background-color: #ffffff;
-  color: #064e3b;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  color: #07090c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
   font-weight: 800;
 }
 
 html.dark .theme-mode-day.active-mode {
-  background-color: #0f332b;
-  color: #34d399;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  background-color: #1f2530;
+  color: #f3cf6c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 .theme-mode-night.active-mode {
-  background-color: #064e3b;
-  color: #fbbf24;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  background-color: #0c0f14;
+  color: #f3cf6c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   font-weight: 800;
 }
 
 html.dark .theme-mode-night.active-mode {
-  background-color: #065f46;
-  color: #fde68a;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+  background-color: #d4a024;
+  color: #07090c;
+  box-shadow: 0 0 14px rgba(230, 184, 66, 0.35);
 }
 
 .lang-switcher-wrap {
@@ -600,8 +621,8 @@ html.dark .theme-mode-night.active-mode {
 }
 
 html.dark .lang-switcher-wrap {
-  background-color: #0b221d !important;
-  border-color: #174e40 !important;
+  background-color: #131720 !important;
+  border-color: rgba(230, 184, 66, 0.25) !important;
 }
 
 .lang-btn {
@@ -613,28 +634,28 @@ html.dark .lang-switcher-wrap {
 }
 
 .lang-btn:hover {
-  color: #064e3b;
+  color: #07090c;
 }
 
 html.dark .lang-btn {
-  color: #94a3b8;
+  color: #9ca3af;
 }
 
 html.dark .lang-btn:hover {
-  color: #34d399;
+  color: #f3cf6c;
 }
 
 .lang-btn.active-lang {
-  background-color: #064e3b;
-  color: #fde68a;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  background-color: #0c0f14;
+  color: #f3cf6c;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   font-weight: 800;
 }
 
 html.dark .lang-btn.active-lang {
-  background-color: #059669;
-  color: #ffffff;
-  box-shadow: 0 0 10px rgba(5, 150, 105, 0.4);
+  background-color: #d4a024;
+  color: #07090c;
+  box-shadow: 0 0 10px rgba(230, 184, 66, 0.38);
 }
 
 /* RTL and Urdu Typography */

@@ -615,6 +615,14 @@ html.dark .theme-mode-night.active-mode {
   color: #07090c;
   box-shadow: 0 0 14px rgba(230, 184, 66, 0.35);
 }
+html.dark .theme-mode-night.active-mode i {
+  color: #07090c !important;
+}
+html.dark a.text-emerald-950,
+html.dark button.text-emerald-950,
+html.dark div.text-emerald-950.bg-amber-400 {
+  color: #07090c !important;
+}
 
 .lang-switcher-wrap {
   transition: all 0.25s ease;

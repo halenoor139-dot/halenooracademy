@@ -213,7 +213,9 @@ html.dark .mobile-nav-link:hover {
 }
 
 /* Section Background Overrides */
-html.dark .bg-white {
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90 {
   background-color: #0f131a !important;
 }
 html.dark .bg-stone-50,

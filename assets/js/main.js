@@ -1476,11 +1476,15 @@ async function syncDynamicSliders() {
   const dotsContainer = document.getElementById('slider-dots');
   if (!track || !dotsContainer) return;
 
-  track.innerHTML = sliders.map((s, idx) => `
-    <div class="slider-slide absolute inset-0 ${idx === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity duration-700 ease-in-out flex items-center justify-center bg-black" data-slide-index="${idx}">
-      <img src="${s.imageUrl || 'assets/images/1.jpeg'}" alt="${s.title}" class="w-full h-full object-contain sm:object-cover">
-    </div>
-  `).join('');
+  track.innerHTML = sliders.map((s, idx) => {
+    const imgUrl = s.imageUrl || 'assets/images/1.jpeg';
+    const isLogoSlide = /logo|emblem/i.test(imgUrl) || /logo|emblem|hale\s*noor/i.test(s.title || '');
+    return `
+      <div class="slider-slide absolute inset-0 ${idx === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity duration-700 ease-in-out flex items-center justify-center ${isLogoSlide ? 'bg-[#050608] p-4 sm:p-6' : 'bg-black'}" ${isLogoSlide ? 'style="background: radial-gradient(circle at center, rgba(230, 184, 66, 0.16) 0%, #050608 68%);"' : ''} data-slide-index="${idx}">
+        <img src="${imgUrl}" alt="${s.title || 'Hale Noor Quran Academy'}" class="${isLogoSlide ? 'w-auto h-full max-w-full max-h-full object-contain mx-auto drop-shadow-[0_0_28px_rgba(230,184,66,0.3)]' : 'w-full h-full object-contain sm:object-cover'}" onload="if(this.naturalWidth && this.naturalHeight && (this.naturalWidth / this.naturalHeight) < 1.35){ this.className='w-auto h-full max-w-full max-h-full object-contain mx-auto drop-shadow-[0_0_28px_rgba(230,184,66,0.3)]'; this.parentElement.classList.add('p-4','sm:p-6'); this.parentElement.style.background='radial-gradient(circle at center, rgba(230, 184, 66, 0.16) 0%, #050608 68%)'; }">
+      </div>
+    `;
+  }).join('');
 
   dotsContainer.innerHTML = sliders.map((_, idx) => `
     <button class="slider-dot ${idx === 0 ? 'w-8 bg-amber-400' : 'w-2.5 bg-slate-300 hover:bg-amber-300'} h-2.5 rounded-full transition-all duration-300" data-dot-index="${idx}" aria-label="Go to Slide ${idx + 1}"></button>

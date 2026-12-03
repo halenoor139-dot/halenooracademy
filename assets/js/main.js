@@ -861,6 +861,7 @@ const TRANSLATIONS = {
     "floating_day_text": "Day Mode ☀️",
 
     // Navigation
+    "nav_home": "Home",
     "nav_courses": "Courses",
     "nav_why_us": "Why Choose Us",
     "nav_pricing": "Fee Plans",
@@ -1067,6 +1068,7 @@ const TRANSLATIONS = {
     "floating_day_text": "ڈے موڈ ☀️",
 
     // Navigation
+    "nav_home": "ہوم",
     "nav_courses": "کورسز",
     "nav_why_us": "ہماری خصوصیات",
     "nav_pricing": "فیس پلانز",

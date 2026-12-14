@@ -2,83 +2,102 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper: Check if user is authenticated with Firebase Auth
+    // Helper: Check if user is signed in with a non-anonymous Firebase Auth account
     function isAuthenticated() {
-      return request.auth != null;
+      return request.auth != null &&
+             (!('firebase' in request.auth.token) ||
+              !('sign_in_provider' in request.auth.token.firebase) ||
+              request.auth.token.firebase.sign_in_provider != 'anonymous');
     }
 
-    // Helper: Check if authenticated user is registered in admins collection
+    // Helper: Check if authenticated user is an active registered admin in /admins/{uid}
     function isAdmin() {
-      return isAuthenticated() && (
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        request.auth.token.email.matches('.*@.*')
-      );
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+             (!('status' in get(/databases/$(database)/documents/admins/$(request.auth.uid)).data) ||
+              get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.status == 'Active');
     }
 
-    // 1. Admins Collection
-    // Only authenticated admins can read/write admin profiles
+    // Helper: Validate public Free Trial lead submissions
+    function isValidTrialLead() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['studentName', 'whatsappNumber', 'status']) &&
+             data.keys().size() <= 25 &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 150 &&
+             data.whatsappNumber is string && data.whatsappNumber.size() >= 3 && data.whatsappNumber.size() <= 40 &&
+             data.status == 'New';
+    }
+
+    // Helper: Validate public Contact Inquiry submissions
+    function isValidContactMessage() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['fullName', 'message', 'status']) &&
+             data.keys().size() <= 15 &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 150 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 5000 &&
+             data.status == 'Unread';
+    }
+
+    // 1. Admins Collection (Authorized Admins only)
     match /admins/{adminId} {
-      allow read, write: if isAuthenticated();
+      allow read, write: if isAdmin();
     }
 
-    // 2. Activity Logs
-    // Authenticated admins only
+    // 2. Admin Activity Logs (Authorized Admins only; immutable once created)
     match /admin_activity_logs/{logId} {
-      allow read, write: if isAuthenticated();
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
     }
 
-    // 3. Courses (Publicly readable on website, editable only by admin)
+    // 3. Courses (Publicly readable catalog; admin-only writes)
     match /courses/{courseId} {
       allow read: if true;
-      allow write: if isAuthenticated();
+      allow create, update, delete: if isAdmin();
     }
 
-    // 4. Teachers & Faculty (Publicly readable; portal profile/credentials updateable; delete admin-only)
+    // 4. Teachers & Faculty (Private contact/credentials protected; admin-only access)
     match /teachers/{teacherId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAuthenticated();
+      allow read, write: if isAdmin();
     }
 
-    // 5. Website Slider Banners (Publicly readable, editable only by admin)
+    // 5. Website Slider Banners (Publicly readable; admin-only writes)
     match /sliders/{sliderId} {
       allow read: if true;
-      allow write: if isAuthenticated();
+      allow create, update, delete: if isAdmin();
     }
 
-    // 6. Testimonials & Reviews (Publicly readable, editable only by admin)
+    // 6. Testimonials & Reviews (Publicly readable; admin-only writes)
     match /testimonials/{testimonialId} {
       allow read: if true;
-      allow write: if isAuthenticated();
+      allow create, update, delete: if isAdmin();
     }
 
-    // 7. Gallery Photos (Publicly readable, editable only by admin)
+    // 7. Gallery Photos (Publicly readable; admin-only writes)
     match /gallery/{itemId} {
       allow read: if true;
-      allow write: if isAuthenticated();
+      allow create, update, delete: if isAdmin();
     }
 
-    // 8. Registered Students (Portal profile/credentials creation & updates allowed; delete admin-only)
+    // 8. Registered Students (Private student & parent PII protected; admin-only access)
     match /students/{studentId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if isAuthenticated();
+      allow read, write: if isAdmin();
     }
 
-    // 9. Free Trial Leads & Registrations
-    // Public visitors can submit trial registrations (create only)
-    // Authenticated admins have full read/write management
+    // 9. Free Trial Leads & Registrations (Public validated create only; admin-only read/update/delete)
     match /trial_registrations/{leadId} {
-      allow create: if true;
-      allow read, update, delete: if isAuthenticated();
+      allow create: if isValidTrialLead();
+      allow read, update, delete: if isAdmin();
     }
 
-    // 10. Contact Inquiries & Messages
-    // Public visitors can submit contact messages (create only)
-    // Authenticated admins have full read/write management
+    // 10. Contact Inquiries & Messages (Public validated create only; admin-only read/update/delete)
     match /contact_messages/{messageId} {
-      allow create: if true;
-      allow read, update, delete: if isAuthenticated();
+      allow create: if isValidContactMessage();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Default deny for any other collections
+    match /{document=**} {
+      allow read, write: if false;
     }
 
   }

@@ -55,9 +55,35 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // 4. Teachers & Faculty (Private contact/credentials protected; admin-only access)
+    // 4. Teachers & Faculty (Private contact/credentials protected; admin or verified owner only)
     match /teachers/{teacherId} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin() ||
+                     (isAuthenticated() && 'authUid' in resource.data && resource.data.authUid == request.auth.uid);
+
+      allow create: if isAdmin() || (
+        isAuthenticated() &&
+        request.resource.data.authUid == request.auth.uid &&
+        !('password' in request.resource.data) &&
+        request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 150 &&
+        request.resource.data.username is string && request.resource.data.username.size() >= 3 && request.resource.data.username.size() <= 50 &&
+        request.resource.data.rating == 5.0 &&
+        request.resource.data.active == true
+      );
+
+      allow update: if isAdmin() || (
+        isAuthenticated() &&
+        'authUid' in resource.data &&
+        resource.data.authUid == request.auth.uid &&
+        !('password' in request.resource.data) &&
+        request.resource.data.authUid == resource.data.authUid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'arabicTitle', 'experience', 'languages',
+          'qualification', 'specialization', 'whatsappNumber',
+          'email', 'bio', 'updatedAt'
+        ])
+      );
+
+      allow delete: if isAdmin();
     }
 
     // 5. Website Slider Banners (Publicly readable; admin-only writes)
@@ -78,9 +104,38 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // 8. Registered Students (Private student & parent PII protected; admin-only access)
+    // 8. Registered Students (Private student & parent PII protected; admin, student owner, or assigned teacher)
     match /students/{studentId} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin() ||
+                     (isAuthenticated() && 'authUid' in resource.data && resource.data.authUid == request.auth.uid) ||
+                     (isAuthenticated() && 'assignedTeacherUid' in resource.data && resource.data.assignedTeacherUid == request.auth.uid);
+
+      allow create: if isAdmin() || (
+        isAuthenticated() &&
+        request.resource.data.authUid == request.auth.uid &&
+        !('password' in request.resource.data) &&
+        request.resource.data.studentName is string && request.resource.data.studentName.size() >= 1 && request.resource.data.studentName.size() <= 150 &&
+        request.resource.data.username is string && request.resource.data.username.size() >= 3 && request.resource.data.username.size() <= 50 &&
+        request.resource.data.monthlyFee == 45 &&
+        request.resource.data.currency == 'USD' &&
+        request.resource.data.assignedTeacher == 'To be assigned' &&
+        (!('assignedTeacherUid' in request.resource.data) || request.resource.data.assignedTeacherUid == '') &&
+        request.resource.data.status == 'Active'
+      );
+
+      allow update: if isAdmin() || (
+        isAuthenticated() &&
+        'authUid' in resource.data &&
+        resource.data.authUid == request.auth.uid &&
+        !('password' in request.resource.data) &&
+        request.resource.data.authUid == resource.data.authUid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'studentName', 'age', 'parentName', 'whatsappNumber',
+          'email', 'country', 'timezone', 'classTiming', 'updatedAt'
+        ])
+      );
+
+      allow delete: if isAdmin();
     }
 
     // 9. Free Trial Leads & Registrations (Public validated create only; admin-only read/update/delete)

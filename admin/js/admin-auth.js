@@ -47,15 +47,13 @@ function initAdminAuth() {
         }
       } catch (err) {
         console.error("Auth check error:", err);
-        // Fallback for emergency access if firestore rules block pre-check
-        currentAdminUser = user;
-        updateAdminProfileUI(user, { role: "Administrator", displayName: user.email.split('@')[0] });
-        if (loginView) loginView.classList.add('hidden');
-        if (dashboardView) dashboardView.classList.remove('hidden');
+        await window.adminAuth.signOut();
+        currentAdminUser = null;
+        currentAdminProfile = null;
+        if (loginView) loginView.classList.remove('hidden');
+        if (dashboardView) dashboardView.classList.add('hidden');
         if (loadingScreen) loadingScreen.classList.add('hidden');
-        if (typeof window.onAdminAuthenticated === 'function') {
-          window.onAdminAuthenticated(user);
-        }
+        showToast("Access Denied: Could not verify Admin authorization.", "error");
       }
     } else {
       currentAdminUser = null;
@@ -69,54 +67,24 @@ function initAdminAuth() {
   setupAuthEventListeners();
 }
 
-// Check if user is in 'admins' collection or is authorized
+// Check if user is in 'admins' collection and active
 async function checkAdminAuthorization(user) {
-  if (!window.adminDb) return true; // Graceful fallback
+  if (!window.adminDb) return false;
   try {
     const adminDoc = await window.adminDb.collection(COLLECTIONS.ADMINS).doc(user.uid).get();
     if (adminDoc.exists) {
-      currentAdminProfile = adminDoc.data();
-      return true;
-    }
-
-    // Check by email query
-    const emailQuery = await window.adminDb.collection(COLLECTIONS.ADMINS)
-      .where("email", "==", user.email.toLowerCase())
-      .limit(1)
-      .get();
-
-    if (!emailQuery.empty) {
-      currentAdminProfile = emailQuery.docs[0].data();
-      return true;
-    }
-
-    // Check if admins collection is completely empty (first-ever admin)
-    const allAdmins = await window.adminDb.collection(COLLECTIONS.ADMINS).limit(1).get();
-    if (allAdmins.empty) {
-      // Auto-register first user as Super Admin
-      const initialProfile = {
-        uid: user.uid,
-        email: user.email.toLowerCase(),
-        displayName: user.displayName || user.email.split('@')[0],
-        role: "Super Admin",
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      };
-      await window.adminDb.collection(COLLECTIONS.ADMINS).doc(user.uid).set(initialProfile);
-      currentAdminProfile = initialProfile;
+      const data = adminDoc.data() || {};
+      if (data.status && data.status !== 'Active') {
+        return false;
+      }
+      currentAdminProfile = data;
       return true;
     }
 
     return false;
   } catch (err) {
     console.warn("Firestore admin check error:", err);
-    // If user successfully authenticated with Firebase Auth, permit access
-    currentAdminProfile = {
-      uid: user.uid,
-      email: user.email,
-      displayName: user.displayName || user.email.split('@')[0],
-      role: "Administrator"
-    };
-    return true;
+    return false;
   }
 }
 

@@ -1036,13 +1036,14 @@ function openStudentCredentialsModal(id) {
   if (!s) return;
 
   const defaultUser = s.username || s.studentName.toLowerCase().replace(/[^a-z0-9]/g, '') + Math.floor(10 + Math.random() * 90);
-  const currentPass = s.password || '';
+  const currentPass = (window._sessionPortalPasswords && window._sessionPortalPasswords[id]) || '';
 
   document.getElementById('cred-student-id').value = s.id;
   document.getElementById('cred-student-name').textContent = s.studentName;
   document.getElementById('cred-student-course').textContent = s.enrolledCourse || 'Noorani Qaida';
   document.getElementById('cred-student-username').value = defaultUser;
-  document.getElementById('cred-student-password').value = currentPass || ("Quran@" + Math.floor(1000 + Math.random() * 9000));
+  document.getElementById('cred-student-password').value = currentPass || (s.authUid ? '' : ("Quran@" + Math.floor(1000 + Math.random() * 9000)));
+  document.getElementById('cred-student-password').placeholder = s.authUid ? 'Auth linked (change username to reset)' : 'Min 6 characters';
   
   openModal('student-credentials-modal');
 }
@@ -1053,13 +1054,14 @@ function openTeacherCredentialsModal(id) {
   if (!t) return;
 
   const defaultUser = t.username || ('t.' + t.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-  const currentPass = t.password || '';
+  const currentPass = (window._sessionPortalPasswords && window._sessionPortalPasswords[id]) || '';
 
   document.getElementById('cred-teacher-id').value = t.id;
   document.getElementById('cred-teacher-name').textContent = t.name;
   document.getElementById('cred-teacher-title').textContent = t.arabicTitle || t.qualification || 'Certified Scholar';
   document.getElementById('cred-teacher-username').value = defaultUser;
-  document.getElementById('cred-teacher-password').value = currentPass || ("Teacher@" + Math.floor(1000 + Math.random() * 9000));
+  document.getElementById('cred-teacher-password').value = currentPass || (t.authUid ? '' : ("Teacher@" + Math.floor(1000 + Math.random() * 9000)));
+  document.getElementById('cred-teacher-password').placeholder = t.authUid ? 'Auth linked (change username to reset)' : 'Min 6 characters';
   
   openModal('teacher-credentials-modal');
 }
@@ -1073,7 +1075,7 @@ function previewStudentProfile(id) {
   if (!container) return;
 
   const username = s.username || s.studentName.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const pass = s.password || 'Not set';
+  const pass = (window._sessionPortalPasswords && window._sessionPortalPasswords[id]) || (s.authUid ? 'Protected (Firebase Auth)' : 'Not activated yet');
   const wa = s.whatsappNumber || 'N/A';
   const waLink = `https://wa.me/${wa.replace(/[^0-9]/g, '')}`;
 
@@ -1152,7 +1154,7 @@ function previewTeacherProfile(id) {
   if (!container) return;
 
   const username = t.username || ('t.' + t.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-  const pass = t.password || 'Not set';
+  const pass = (window._sessionPortalPasswords && window._sessionPortalPasswords[id]) || (t.authUid ? 'Protected (Firebase Auth)' : 'Not activated yet');
 
   // Find students assigned to this teacher
   const assigned = (adminState.students || []).filter(s => 
@@ -1226,7 +1228,7 @@ function shareStudentCredentialsWhatsApp(id) {
   if (!s) return;
 
   const username = s.username || s.studentName.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const pass = s.password || 'Quran@2026';
+  const pass = (window._sessionPortalPasswords && window._sessionPortalPasswords[id]) || '(Use your portal password)';
   const cleanPhone = (s.whatsappNumber || '').replace(/[^0-9]/g, '');
 
   const portalUrl = window.location.origin ? (window.location.origin + '/portal.html') : 'https://halenooracademy.vercel.app/portal.html';
@@ -1260,7 +1262,7 @@ function shareTeacherCredentialsWhatsApp(id) {
   if (!t) return;
 
   const username = t.username || ('t.' + t.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-  const pass = t.password || 'Teacher@2026';
+  const pass = (window._sessionPortalPasswords && window._sessionPortalPasswords[id]) || '(Use your portal password)';
   const portalUrl = window.location.origin ? (window.location.origin + '/portal.html') : 'https://halenooracademy.vercel.app/portal.html';
 
   const msg = `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ

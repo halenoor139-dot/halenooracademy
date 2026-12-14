@@ -169,57 +169,34 @@
         </button>
       </form>
 
-      <!-- MODE 2: SET / RESET USERNAME & PASSWORD PANEL -->
+      <!-- MODE 2: CHANGE PORTAL PASSWORD PANEL -->
       <form id="portal-reset-form" class="hidden space-y-3.5">
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
           <div class="font-extrabold flex items-center gap-1.5">
             <i class="fa-solid fa-key text-amber-600"></i>
-            <span id="reset-panel-heading">Set / Reset Student Username &amp; Password</span>
+            <span id="reset-panel-heading">Change Student Portal Password</span>
           </div>
           <p class="text-[11px] text-amber-900/80 mt-0.5">
-            Apna naam, WhatsApp number, email ya username search karein aur apna naya username aur password set/reset karein.
+            Apna Portal Username aur Current Password enter karke naya password set karein. Agar password bhool gaye hain toh neeche WhatsApp button se Admin se reset karwayein.
           </p>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Find Account (Name, Username, WhatsApp, or Email) *</label>
-          <div class="flex gap-2">
-            <input type="text" id="reset-search-input" required placeholder="e.g. Fardan, +92300..., or email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700">
-            <button type="button" onclick="findAccountForReset()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shrink-0 transition">
-              Find
-            </button>
-          </div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Portal Username or Email *</label>
+          <input type="text" id="reset-search-input" required placeholder="e.g. fardan101 or t.abdullah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-700">
         </div>
 
-        <!-- Matched Account Select / Preview -->
-        <div id="reset-match-box" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 text-xs">
-          <div id="reset-multiple-wrap" class="hidden">
-            <label class="block text-[11px] font-bold text-emerald-900 mb-1">Select Matching Profile:</label>
-            <select id="reset-account-select" onchange="onSelectResetAccount()" class="w-full p-2 rounded-lg border border-emerald-300 bg-white text-xs font-semibold"></select>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div id="reset-found-name" class="font-extrabold text-emerald-950 text-sm">Account Name</div>
-              <div id="reset-found-meta" class="text-[11px] text-emerald-700">Course / Qualification</div>
-            </div>
-            <span id="reset-found-status" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white border border-emerald-300 text-emerald-800">Found</span>
-          </div>
+        <!-- Hidden legacy match containers kept for compatibility -->
+        <div id="reset-match-box" class="hidden"><div id="reset-multiple-wrap" class="hidden"><select id="reset-account-select"></select></div><span id="reset-found-name"></span><span id="reset-found-meta"></span><span id="reset-found-status"></span></div>
+
+        <!-- Current Password Verification -->
+        <div id="reset-verify-group">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Current Password *</label>
+          <input type="password" id="reset-verify-input" required placeholder="Enter your current password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700">
         </div>
 
-        <!-- Verification (only required if password is already set) -->
-        <div id="reset-verify-group" class="hidden">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Verify Account (Enter Registered WhatsApp, Email, or Current Password) *</label>
-          <input type="text" id="reset-verify-input" placeholder="Registered WhatsApp / Email / Old Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700">
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="block text-xs font-bold text-slate-700">Set New Username *</label>
-            <button type="button" onclick="suggestResetUsername()" class="text-[11px] text-emerald-700 font-bold hover:underline flex items-center gap-1">
-              <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Auto-Suggest
-            </button>
-          </div>
-          <input type="text" id="reset-new-username" required placeholder="e.g. ahmad101 or t.abdullah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+        <div class="hidden">
+          <input type="text" id="reset-new-username" placeholder="username">
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
@@ -245,7 +222,7 @@
 
         <button type="submit" id="portal-reset-btn" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-black text-xs shadow-lg flex items-center justify-center gap-2 transition">
           <i id="reset-spinner" class="fa-solid fa-circle-notch animate-spin hidden"></i>
-          <span>Save Username &amp; Password &amp; Open Profile</span>
+          <span>Update Password &amp; Sign In</span>
         </button>
 
         <p class="text-[11px] text-center text-slate-500">
@@ -879,12 +856,13 @@
 
       <form id="credentials-update-form" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Portal Username *</label>
-          <input type="text" id="modal-cred-username" required placeholder="e.g. fardan101" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono font-bold focus:ring-2 focus:ring-emerald-700 focus:outline-none">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Portal Username</label>
+          <input type="text" id="modal-cred-username" readonly class="w-full p-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 text-xs font-mono font-bold cursor-not-allowed focus:outline-none">
+          <span class="text-[10px] text-slate-400 mt-1 block">Login username is fixed; enter a new password below to update it.</span>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">New Password <span class="text-[11px] font-normal text-slate-400">(leave blank to keep current password)</span></label>
-          <input type="password" id="modal-new-password" placeholder="••••••••••••" class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-700 focus:outline-none">
+          <label class="block text-xs font-bold text-slate-700 mb-1">New Password (min 6 chars) *</label>
+          <input type="password" id="modal-new-password" required placeholder="••••••••••••" class="w-full p-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-700 focus:outline-none">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Confirm New Password</label>
@@ -1049,30 +1027,24 @@
       appId: "1:979848909887:web:70b0e65b0787683efbd48a"
     };
 
+    let defaultApp = null;
     let portalApp = null;
     let portalDb = null;
     let portalAuth = null;
+    let activeDb = null;
+    let isAdminPreview = false;
 
     try {
       if (typeof firebase !== 'undefined') {
-        portalApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+        defaultApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+        const existingPortal = firebase.apps.find(a => a.name === 'halenoor-portal');
+        portalApp = existingPortal || firebase.initializeApp(FIREBASE_CONFIG, 'halenoor-portal');
         portalDb = portalApp.firestore();
         portalAuth = portalApp.auth();
+        activeDb = portalDb;
       }
     } catch (e) {
       console.warn("Portal Firebase init fallback:", e);
-    }
-
-    // Attempt silent anonymous auth only if needed and allowed by Firebase project
-    async function ensurePortalAuth() {
-      if (!portalAuth) return;
-      if (!portalAuth.currentUser && typeof portalAuth.signInAnonymously === 'function') {
-        try {
-          await portalAuth.signInAnonymously();
-        } catch (err) {
-          // Ignore if Anonymous sign-in is disabled in Firebase Console
-        }
-      }
     }
 
     // Portal State
@@ -1080,20 +1052,31 @@
     let currentMode = 'login';   // 'login' | 'reset' | 'register'
     let currentStudent = null;
     let currentTeacher = null;
-    let matchedResetAccounts = [];
-    let selectedResetAccount = null;
 
     function normalizeHandle(val) {
       return (val || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
     }
 
-    function normalizeDigits(val) {
-      return (val || '').replace(/[^0-9]/g, '');
+    function buildPortalAuthEmail(role, usernameOrEmail) {
+      const raw = (usernameOrEmail || '').trim().toLowerCase();
+      if (!raw) return '';
+      if (raw.includes('@')) return raw;
+      const handle = normalizeHandle(raw);
+      return handle ? `${handle}@${role}.halenoorquran.com` : '';
     }
 
     function formatFirestoreError(err, fallbackMsg) {
       if (err && (err.code === 'permission-denied' || (err.message && err.message.toLowerCase().includes('insufficient permissions')))) {
-        return "Database permission blocked! Firebase Console mein updated firestore.rules publish karein (students/teachers read & portal update allow karein).";
+        return "Access denied: Please sign in with your authorized portal account.";
+      }
+      if (err && (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found')) {
+        return "Invalid username or password. Agar account activate nahi hua ya password bhool gaye hain toh WhatsApp Coordinator se rabta karein.";
+      }
+      if (err && err.code === 'auth/email-already-in-use') {
+        return "Yeh username pehle se registered hai. Koi aur username choose karein.";
+      }
+      if (err && err.code === 'auth/requires-recent-login') {
+        return "Security ke liye please logout karke dobara sign in karein aur phir password change karein.";
       }
       return (err && err.message) ? err.message : fallbackMsg;
     }
@@ -1159,7 +1142,7 @@
         userLabel.textContent = 'Student Username or Email';
         userIcon.className = 'fa-solid fa-user-graduate text-sm';
         btnText.textContent = 'Sign In to Student Portal';
-        if (resetHeading) resetHeading.textContent = 'Set / Reset Student Username & Password';
+        if (resetHeading) resetHeading.textContent = 'Change Student Portal Password';
         if (regHeading) regHeading.textContent = 'Create Student Profile & Set Login';
         if (regStudentFields) regStudentFields.classList.remove('hidden');
         if (regTeacherFields) regTeacherFields.classList.add('hidden');
@@ -1170,18 +1153,12 @@
         userLabel.textContent = 'Teacher Username or Email';
         userIcon.className = 'fa-solid fa-chalkboard-user text-sm';
         btnText.textContent = 'Sign In to Teacher Portal';
-        if (resetHeading) resetHeading.textContent = 'Set / Reset Teacher Username & Password';
+        if (resetHeading) resetHeading.textContent = 'Change Teacher Portal Password';
         if (regHeading) regHeading.textContent = 'Create Teacher Profile & Set Login';
         if (regStudentFields) regStudentFields.classList.add('hidden');
         if (regTeacherFields) regTeacherFields.classList.remove('hidden');
         if (regBtnText) regBtnText.textContent = 'Create Teacher Profile & Sign In';
       }
-
-      // Reset matched search box when switching roles
-      matchedResetAccounts = [];
-      selectedResetAccount = null;
-      document.getElementById('reset-match-box')?.classList.add('hidden');
-      document.getElementById('reset-verify-group')?.classList.add('hidden');
     }
 
     // Switch Action Mode (Sign In | Set/Reset Credentials | Create Profile)
@@ -1202,7 +1179,11 @@
       document.getElementById('portal-register-form')?.classList.toggle('hidden', mode !== 'register');
     }
 
-    // Initialize Portal
+    // Clear legacy insecure sessionStorage caches
+    sessionStorage.removeItem('halenoor_student_user');
+    sessionStorage.removeItem('halenoor_teacher_user');
+
+    // Initialize Portal via Firebase Authentication
     window.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
       const studentParam = urlParams.get('student');
@@ -1213,36 +1194,68 @@
       if (roleParam === 'teacher') switchLoginRole('teacher');
       if (modeParam === 'reset' || modeParam === 'register') switchPortalMode(modeParam);
 
-      if (studentParam) {
-        await loadStudentById(studentParam);
+      // Admin preview support when signed into Admin Dashboard in the same browser
+      if ((studentParam || teacherParam) && defaultApp) {
+        const adminUser = await new Promise(resolve => {
+          const unsub = defaultApp.auth().onAuthStateChanged(u => { unsub(); resolve(u); });
+        });
+        if (adminUser) {
+          try {
+            const adminDoc = await defaultApp.firestore().collection('admins').doc(adminUser.uid).get();
+            if (adminDoc.exists) {
+              isAdminPreview = true;
+              activeDb = defaultApp.firestore();
+              if (studentParam) { await loadStudentById(studentParam); return; }
+              if (teacherParam) { await loadTeacherById(teacherParam); return; }
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (!portalAuth || !portalDb) {
+        showView('portal-login-view');
         return;
       }
-      if (teacherParam) {
-        await loadTeacherById(teacherParam);
-        return;
-      }
 
-      const savedStudent = sessionStorage.getItem('halenoor_student_user');
-      const savedTeacher = sessionStorage.getItem('halenoor_teacher_user');
+      const authUser = await new Promise(resolve => {
+        const unsub = portalAuth.onAuthStateChanged(u => { unsub(); resolve(u); });
+      });
 
-      if (savedStudent) {
-        try {
-          const s = JSON.parse(savedStudent);
-          await loadStudentById(s.id);
-          return;
-        } catch (e) {}
-      }
-
-      if (savedTeacher) {
-        try {
-          const t = JSON.parse(savedTeacher);
-          await loadTeacherById(t.id);
-          return;
-        } catch (e) {}
+      if (authUser) {
+        activeDb = portalDb;
+        const loaded = await loadSignedInProfile(authUser.uid, roleParam || currentRole);
+        if (loaded) return;
       }
 
       showView('portal-login-view');
     });
+
+    async function loadSignedInProfile(uid, preferredRole = 'student') {
+      if (!portalDb || !uid) return false;
+      const order = preferredRole === 'teacher' ? ['teachers', 'students'] : ['students', 'teachers'];
+      for (const col of order) {
+        try {
+          const snap = await portalDb.collection(col).where('authUid', '==', uid).limit(1).get();
+          if (!snap.empty) {
+            const doc = snap.docs[0];
+            const data = { id: doc.id, ...doc.data() };
+            if (col === 'students') {
+              currentStudent = data;
+              currentTeacher = null;
+              renderStudentDashboard(data);
+            } else {
+              currentTeacher = data;
+              currentStudent = null;
+              await renderTeacherDashboard(data);
+            }
+            return true;
+          }
+        } catch (err) {
+          console.warn(`Profile lookup notice (${col}):`, err);
+        }
+      }
+      return false;
+    }
 
     function showView(viewId) {
       document.getElementById('portal-loading')?.classList.add('hidden');
@@ -1252,20 +1265,6 @@
 
       const target = document.getElementById(viewId);
       if (target) target.classList.remove('hidden');
-    }
-
-    // Check username availability in collection
-    async function isUsernameTaken(collectionName, username, excludeDocId = null) {
-      const norm = normalizeHandle(username);
-      if (!norm || !portalDb) return false;
-      const snap = await portalDb.collection(collectionName).get();
-      let taken = false;
-      snap.forEach(doc => {
-        if (excludeDocId && doc.id === excludeDocId) return;
-        const u = normalizeHandle(doc.data().username);
-        if (u && u === norm) taken = true;
-      });
-      return taken;
     }
 
     // ================= SIGN IN HANDLER =================
@@ -1280,16 +1279,43 @@
         showToast('Please enter both username and password.', 'error');
         return;
       }
+      if (!portalAuth || !portalDb) {
+        showToast('Firebase service unavailable. Please check your internet connection.', 'error');
+        return;
+      }
 
       try {
         if (spinner) spinner.classList.remove('hidden');
         if (btn) btn.disabled = true;
 
-        await ensurePortalAuth();
+        const authEmail = buildPortalAuthEmail(currentRole, userVal);
+        if (!authEmail) {
+          throw new Error('Please enter a valid username.');
+        }
+
+        const cred = await portalAuth.signInWithEmailAndPassword(authEmail, passVal);
+        activeDb = portalDb;
+        isAdminPreview = false;
+
+        const colName = currentRole === 'student' ? 'students' : 'teachers';
+        const snap = await portalDb.collection(colName).where('authUid', '==', cred.user.uid).limit(1).get();
+        if (snap.empty) {
+          await portalAuth.signOut();
+          throw new Error(`No ${currentRole} profile found for this login. Check Student/Teacher tab or contact Admin.`);
+        }
+
+        const doc = snap.docs[0];
+        const profile = { id: doc.id, ...doc.data() };
         if (currentRole === 'student') {
-          await authenticateStudent(userVal, passVal);
+          currentStudent = profile;
+          currentTeacher = null;
+          renderStudentDashboard(profile);
+          showToast(`Welcome back, ${profile.studentName}!`, 'success');
         } else {
-          await authenticateTeacher(userVal, passVal);
+          currentTeacher = profile;
+          currentStudent = null;
+          await renderTeacherDashboard(profile);
+          showToast(`Welcome back, ${profile.name}!`, 'success');
         }
       } catch (err) {
         console.error('Login error:', err);
@@ -1300,287 +1326,64 @@
       }
     });
 
-    // Authenticate Student
-    async function authenticateStudent(usernameOrEmail, password) {
-      if (!portalDb) throw new Error("Database not connected. Please check your internet connection.");
-
-      const term = usernameOrEmail.trim().toLowerCase();
-      const snap = await portalDb.collection('students').get();
-      let matched = null;
-
-      snap.forEach(doc => {
-        const d = { id: doc.id, ...doc.data() };
-        const u = (d.username || '').trim().toLowerCase();
-        const em = (d.email || '').trim().toLowerCase();
-        const nm = (d.studentName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-        if ((u && u === term) || (em && em === term) || (nm && nm === term) || d.id === term) {
-          if (d.password && d.password === password) {
-            matched = d;
-          } else if (!d.password && password === 'Quran@2026') {
-            matched = d;
-          }
-        }
-      });
-
-      if (!matched) {
-        throw new Error("Invalid student username or password. Agar username/password set nahi hua toh 'Set / Reset Login' tab use karein.");
-      }
-
-      currentStudent = matched;
-      currentTeacher = null;
-      sessionStorage.setItem('halenoor_student_user', JSON.stringify(matched));
-      sessionStorage.removeItem('halenoor_teacher_user');
-      renderStudentDashboard(matched);
-      showToast(`Welcome back, ${matched.studentName}!`, 'success');
-    }
-
-    // Authenticate Teacher
-    async function authenticateTeacher(usernameOrEmail, password) {
-      if (!portalDb) throw new Error("Database not connected.");
-
-      const term = usernameOrEmail.trim().toLowerCase();
-      const snap = await portalDb.collection('teachers').get();
-      let matched = null;
-
-      snap.forEach(doc => {
-        const d = { id: doc.id, ...doc.data() };
-        const u = (d.username || '').trim().toLowerCase();
-        const em = (d.email || '').trim().toLowerCase();
-        const nm = (d.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-        if ((u && u === term) || (em && em === term) || (nm && (nm === term || ('t.' + nm) === term)) || d.id === term) {
-          if (d.password && d.password === password) {
-            matched = d;
-          } else if (!d.password && password === 'Teacher@2026') {
-            matched = d;
-          }
-        }
-      });
-
-      if (!matched) {
-        throw new Error("Invalid teacher credentials. Agar username/password reset karna ho toh 'Set / Reset Login' tab use karein.");
-      }
-
-      currentTeacher = matched;
-      currentStudent = null;
-      sessionStorage.setItem('halenoor_teacher_user', JSON.stringify(matched));
-      sessionStorage.removeItem('halenoor_student_user');
-      await renderTeacherDashboard(matched);
-      showToast(`Welcome back, ${matched.name}!`, 'success');
-    }
-
-    // ================= SET / RESET CREDENTIALS HANDLERS =================
-    async function findAccountForReset() {
-      const query = (document.getElementById('reset-search-input')?.value || '').trim();
-      if (!query) {
-        showToast("Please enter Name, Username, WhatsApp, or Email to find your account.", "error");
-        return null;
-      }
-      if (!portalDb) {
-        showToast("Database not connected.", "error");
-        return null;
-      }
-
-      try {
-        await ensurePortalAuth();
-        const colName = currentRole === 'student' ? 'students' : 'teachers';
-        const snap = await portalDb.collection(colName).get();
-        const qLower = query.toLowerCase();
-        const qDigits = normalizeDigits(query);
-
-        const matches = [];
-        snap.forEach(doc => {
-          const d = { id: doc.id, ...doc.data() };
-          const name = (d.studentName || d.name || '').toLowerCase();
-          const uname = (d.username || '').toLowerCase();
-          const email = (d.email || '').toLowerCase();
-          const waDigits = normalizeDigits(d.whatsappNumber || '');
-
-          const textMatch = name.includes(qLower) ||
-                            (uname && uname.includes(qLower)) ||
-                            (email && email === qLower) ||
-                            d.id === query;
-          const phoneMatch = qDigits.length >= 6 && waDigits.includes(qDigits);
-
-          if (textMatch || phoneMatch) {
-            matches.push(d);
-          }
-        });
-
-        matchedResetAccounts = matches;
-        const matchBox = document.getElementById('reset-match-box');
-        const multiWrap = document.getElementById('reset-multiple-wrap');
-        const selectEl = document.getElementById('reset-account-select');
-
-        if (!matches.length) {
-          matchBox?.classList.add('hidden');
-          document.getElementById('reset-verify-group')?.classList.add('hidden');
-          selectedResetAccount = null;
-          showToast(`No ${currentRole} account found for "${query}". You can create a new profile using the 'Create Profile' tab.`, "error");
-          return null;
-        }
-
-        if (matches.length > 1 && multiWrap && selectEl) {
-          multiWrap.classList.remove('hidden');
-          selectEl.innerHTML = matches.map((acc, idx) => {
-            const label = currentRole === 'student'
-              ? `${acc.studentName} (${acc.enrolledCourse || 'Course'})`
-              : `${acc.name} (${acc.qualification || 'Teacher'})`;
-            return `<option value="${idx}">${label}</option>`;
-          }).join('');
-        } else if (multiWrap) {
-          multiWrap.classList.add('hidden');
-        }
-
-        selectResetAccount(matches[0]);
-        matchBox?.classList.remove('hidden');
-        return matches[0];
-      } catch (err) {
-        console.error("Account lookup error:", err);
-        showToast(formatFirestoreError(err, "Failed to search account."), "error");
-        return null;
-      }
-    }
-
-    function onSelectResetAccount() {
-      const idx = Number(document.getElementById('reset-account-select')?.value || 0);
-      if (matchedResetAccounts[idx]) {
-        selectResetAccount(matchedResetAccounts[idx]);
-      }
-    }
-
-    function selectResetAccount(acc) {
-      selectedResetAccount = acc;
-      const nameEl = document.getElementById('reset-found-name');
-      const metaEl = document.getElementById('reset-found-meta');
-      const statusEl = document.getElementById('reset-found-status');
-      const verifyGroup = document.getElementById('reset-verify-group');
-      const newUserEl = document.getElementById('reset-new-username');
-
-      const displayName = acc.studentName || acc.name || 'Account';
-      const subText = currentRole === 'student'
-        ? `${acc.enrolledCourse || 'Quran Course'} • Current ID: ${acc.username ? '@' + acc.username : 'Not set'}`
-        : `${acc.qualification || 'Certified Scholar'} • Current ID: ${acc.username ? '@' + acc.username : 'Not set'}`;
-
-      if (nameEl) nameEl.textContent = displayName;
-      if (metaEl) metaEl.textContent = subText;
-      if (statusEl) statusEl.textContent = acc.password ? 'Password Set (Reset)' : 'First-Time Setup';
-
-      // Suggest existing or clean username
-      if (newUserEl) {
-        if (acc.username) {
-          newUserEl.value = acc.username;
-        } else {
-          const base = displayName.toLowerCase().replace(/[^a-z0-9]/g, '') || currentRole;
-          newUserEl.value = currentRole === 'teacher' ? ('t.' + base) : (base + Math.floor(10 + Math.random() * 90));
-        }
-      }
-
-      // Require verification if password is already set AND contact/password verification is possible
-      if (verifyGroup) {
-        if (acc.password) {
-          verifyGroup.classList.remove('hidden');
-        } else {
-          verifyGroup.classList.add('hidden');
-        }
-      }
-    }
-
-    function suggestResetUsername() {
-      const baseRaw = selectedResetAccount
-        ? (selectedResetAccount.studentName || selectedResetAccount.name)
-        : (document.getElementById('reset-search-input')?.value || currentRole);
-      const clean = (baseRaw || currentRole).toLowerCase().replace(/[^a-z0-9]/g, '') || currentRole;
-      const el = document.getElementById('reset-new-username');
-      if (el) {
-        el.value = currentRole === 'teacher'
-          ? ('t.' + clean + Math.floor(10 + Math.random() * 90))
-          : (clean + Math.floor(10 + Math.random() * 90));
-      }
-    }
-
+    // ================= CHANGE PASSWORD HANDLER =================
     document.getElementById('portal-reset-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const spinner = document.getElementById('reset-spinner');
       const btn = document.getElementById('portal-reset-btn');
-
-      if (!selectedResetAccount) {
-        const found = await findAccountForReset();
-        if (!found) return;
-      }
-
-      const newUsername = normalizeHandle(document.getElementById('reset-new-username').value);
+      const userVal = (document.getElementById('reset-search-input')?.value || '').trim();
+      const currentPass = (document.getElementById('reset-verify-input')?.value || '').trim();
       const p1 = document.getElementById('reset-new-password').value.trim();
       const p2 = document.getElementById('reset-confirm-password').value.trim();
-      const verifyVal = (document.getElementById('reset-verify-input')?.value || '').trim();
 
-      if (!newUsername || newUsername.length < 3) {
-        showToast("Username must be at least 3 characters (letters, numbers, dot, underscore).", "error");
+      if (!userVal || !currentPass) {
+        showToast("Please enter your Portal Username and Current Password.", "error");
         return;
       }
       if (p1.length < 6) {
-        showToast("Password must be at least 6 characters.", "error");
+        showToast("New password must be at least 6 characters.", "error");
         return;
       }
       if (p1 !== p2) {
         showToast("Passwords do not match.", "error");
         return;
       }
-
-      // Verify ownership when resetting an existing password
-      if (selectedResetAccount.password) {
-        const vLower = verifyVal.toLowerCase();
-        const vDigits = normalizeDigits(verifyVal);
-        const waDigits = normalizeDigits(selectedResetAccount.whatsappNumber || '');
-        const emailLower = (selectedResetAccount.email || '').trim().toLowerCase();
-        const oldPassOk = verifyVal && verifyVal === selectedResetAccount.password;
-        const emailOk = emailLower && vLower === emailLower;
-        const waOk = waDigits.length >= 6 && vDigits.length >= 6 && (waDigits.endsWith(vDigits) || vDigits.endsWith(waDigits) || waDigits === vDigits);
-
-        if (!oldPassOk && !emailOk && !waOk) {
-          showToast("Verification failed. Enter your registered WhatsApp number, email, or current password.", "error");
-          return;
-        }
+      if (!portalAuth || !portalDb) {
+        showToast("Database not connected.", "error");
+        return;
       }
 
       try {
         if (spinner) spinner.classList.remove('hidden');
         if (btn) btn.disabled = true;
 
-        await ensurePortalAuth();
+        const authEmail = buildPortalAuthEmail(currentRole, userVal);
+        const cred = await portalAuth.signInWithEmailAndPassword(authEmail, currentPass);
+        await cred.user.updatePassword(p1);
+
+        activeDb = portalDb;
         const colName = currentRole === 'student' ? 'students' : 'teachers';
-        const taken = await isUsernameTaken(colName, newUsername, selectedResetAccount.id);
-        if (taken) {
-          showToast(`Username "${newUsername}" is already taken. Please choose another.`, "error");
-          return;
+        const snap = await portalDb.collection(colName).where('authUid', '==', cred.user.uid).limit(1).get();
+        if (snap.empty) {
+          await portalAuth.signOut();
+          throw new Error(`No ${currentRole} profile found for this account.`);
         }
 
-        await portalDb.collection(colName).doc(selectedResetAccount.id).update({
-          username: newUsername,
-          password: p1,
-          credentialsUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        const updatedDoc = { ...selectedResetAccount, username: newUsername, password: p1 };
-        showToast(`${currentRole === 'student' ? 'Student' : 'Teacher'} username & password saved!`, "success");
+        const profile = { id: snap.docs[0].id, ...snap.docs[0].data() };
+        showToast("Password updated successfully!", "success");
 
         if (currentRole === 'student') {
-          currentStudent = updatedDoc;
+          currentStudent = profile;
           currentTeacher = null;
-          sessionStorage.setItem('halenoor_student_user', JSON.stringify(updatedDoc));
-          sessionStorage.removeItem('halenoor_teacher_user');
-          renderStudentDashboard(updatedDoc);
+          renderStudentDashboard(profile);
         } else {
-          currentTeacher = updatedDoc;
+          currentTeacher = profile;
           currentStudent = null;
-          sessionStorage.setItem('halenoor_teacher_user', JSON.stringify(updatedDoc));
-          sessionStorage.removeItem('halenoor_student_user');
-          await renderTeacherDashboard(updatedDoc);
+          await renderTeacherDashboard(profile);
         }
       } catch (err) {
-        console.error("Reset credentials error:", err);
-        showToast(formatFirestoreError(err, "Failed to update username & password."), "error");
+        console.error("Password change error:", err);
+        showToast(formatFirestoreError(err, "Failed to update password."), "error");
       } finally {
         if (spinner) spinner.classList.add('hidden');
         if (btn) btn.disabled = false;
@@ -1603,7 +1406,7 @@
 
     document.getElementById('portal-register-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!portalDb) {
+      if (!portalDb || !portalAuth) {
         showToast("Database not connected.", "error");
         return;
       }
@@ -1622,11 +1425,12 @@
         return;
       }
 
+      let createdUser = null;
       try {
         if (spinner) spinner.classList.remove('hidden');
         if (btn) btn.disabled = true;
 
-        await ensurePortalAuth();
+        const authEmail = buildPortalAuthEmail(currentRole, username);
 
         if (currentRole === 'student') {
           const studentName = document.getElementById('reg-student-name').value.trim();
@@ -1636,11 +1440,9 @@
             return;
           }
 
-          const taken = await isUsernameTaken('students', username);
-          if (taken) {
-            showToast(`Username "${username}" is already in use. Please try another.`, "error");
-            return;
-          }
+          const cred = await portalAuth.createUserWithEmailAndPassword(authEmail, password);
+          createdUser = cred.user;
+          await createdUser.updateProfile({ displayName: studentName });
 
           const studentData = {
             studentName,
@@ -1652,22 +1454,23 @@
             enrolledCourse: document.getElementById('reg-student-course').value,
             classTiming: document.getElementById('reg-student-timing').value.trim() || 'Flexible Timings',
             assignedTeacher: 'To be assigned',
+            assignedTeacherUid: '',
             monthlyFee: 45,
             currency: 'USD',
             status: 'Active',
             username,
-            password,
+            authUid: createdUser.uid,
+            authEmail,
             notes: 'Self-registered via Student Portal.',
             enrolledAt: firebase.firestore.FieldValue.serverTimestamp(),
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           };
 
           const ref = await portalDb.collection('students').add(studentData);
+          activeDb = portalDb;
           const created = { id: ref.id, ...studentData };
           currentStudent = created;
           currentTeacher = null;
-          sessionStorage.setItem('halenoor_student_user', JSON.stringify(created));
-          sessionStorage.removeItem('halenoor_teacher_user');
           renderStudentDashboard(created);
           showToast(`Profile created! Welcome, ${studentName}!`, "success");
         } else {
@@ -1679,11 +1482,9 @@
             return;
           }
 
-          const taken = await isUsernameTaken('teachers', username);
-          if (taken) {
-            showToast(`Username "${username}" is already in use. Please try another.`, "error");
-            return;
-          }
+          const cred = await portalAuth.createUserWithEmailAndPassword(authEmail, password);
+          createdUser = cred.user;
+          await createdUser.updateProfile({ displayName: name });
 
           const teacherData = {
             name,
@@ -1700,21 +1501,24 @@
             active: true,
             imageUrl: 'assets/images/logo.png',
             username,
-            password,
+            authUid: createdUser.uid,
+            authEmail,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           };
 
           const ref = await portalDb.collection('teachers').add(teacherData);
+          activeDb = portalDb;
           const created = { id: ref.id, ...teacherData };
           currentTeacher = created;
           currentStudent = null;
-          sessionStorage.setItem('halenoor_teacher_user', JSON.stringify(created));
-          sessionStorage.removeItem('halenoor_student_user');
           await renderTeacherDashboard(created);
           showToast(`Teacher profile created! Welcome, ${name}!`, "success");
         }
       } catch (err) {
+        if (createdUser) {
+          await createdUser.delete().catch(() => {});
+        }
         console.error("Create profile error:", err);
         showToast(formatFirestoreError(err, "Failed to create profile."), "error");
       } finally {
@@ -1723,15 +1527,15 @@
       }
     });
 
-    // Load Student by Document ID
+    // Load Student by Document ID (Admin preview or verified owner)
     async function loadStudentById(id) {
       try {
-        if (!portalDb) return showView('portal-login-view');
-        const doc = await portalDb.collection('students').doc(id).get();
+        const db = activeDb || portalDb;
+        if (!db) return showView('portal-login-view');
+        const doc = await db.collection('students').doc(id).get();
         if (doc.exists) {
           const s = { id: doc.id, ...doc.data() };
           currentStudent = s;
-          sessionStorage.setItem('halenoor_student_user', JSON.stringify(s));
           renderStudentDashboard(s);
         } else {
           showToast("Student profile not found.", "error");
@@ -1744,15 +1548,15 @@
       }
     }
 
-    // Load Teacher by Document ID
+    // Load Teacher by Document ID (Admin preview or verified owner)
     async function loadTeacherById(id) {
       try {
-        if (!portalDb) return showView('portal-login-view');
-        const doc = await portalDb.collection('teachers').doc(id).get();
+        const db = activeDb || portalDb;
+        if (!db) return showView('portal-login-view');
+        const doc = await db.collection('teachers').doc(id).get();
         if (doc.exists) {
           const t = { id: doc.id, ...doc.data() };
           currentTeacher = t;
-          sessionStorage.setItem('halenoor_teacher_user', JSON.stringify(t));
           await renderTeacherDashboard(t);
         } else {
           showToast("Teacher profile not found.", "error");
@@ -1845,24 +1649,30 @@
       showView('teacher-dashboard-view');
     }
 
-    // Load Assigned Students for Teacher
+    // Load Assigned Students for Teacher (scoped strictly by assignedTeacherUid)
     async function loadTeacherStudents(t) {
       const tbody = document.getElementById('teacher-students-tbody');
       const countEl = document.getElementById('teacher-assigned-count');
       if (!tbody) return;
 
       try {
-        const snap = await portalDb.collection('students').get();
-        const students = [];
-        const teacherFirstName = (t.name || '').toLowerCase().split(' ')[0];
+        const db = activeDb || portalDb;
+        let students = [];
 
-        snap.forEach(doc => {
-          const s = { id: doc.id, ...doc.data() };
-          const tutorAssigned = (s.assignedTeacher || '').toLowerCase();
-          if (tutorAssigned && ((teacherFirstName && tutorAssigned.includes(teacherFirstName)) || tutorAssigned.includes((t.name || '').toLowerCase()))) {
-            students.push(s);
-          }
-        });
+        if (isAdminPreview) {
+          const snap = await db.collection('students').get();
+          const teacherFirstName = (t.name || '').toLowerCase().split(' ')[0];
+          snap.forEach(doc => {
+            const s = { id: doc.id, ...doc.data() };
+            const tutorAssigned = (s.assignedTeacher || '').toLowerCase();
+            if (tutorAssigned && ((teacherFirstName && tutorAssigned.includes(teacherFirstName)) || tutorAssigned.includes((t.name || '').toLowerCase()))) {
+              students.push(s);
+            }
+          });
+        } else if (t.authUid) {
+          const snap = await db.collection('students').where('assignedTeacherUid', '==', t.authUid).get();
+          snap.forEach(doc => students.push({ id: doc.id, ...doc.data() }));
+        }
 
         if (countEl) countEl.textContent = `${students.length} Students Assigned`;
 
@@ -1871,7 +1681,7 @@
             <tr>
               <td colspan="6" class="text-center py-8 text-slate-400">
                 <i class="fa-solid fa-users text-2xl mb-2 text-slate-300 block"></i>
-                No students currently assigned under your name. When admin assigns students to you, they will appear here.
+                No students currently assigned under your account. When admin assigns students to you, they will appear here.
               </td>
             </tr>
           `;
@@ -1910,16 +1720,20 @@
     }
 
     // Logout
-    function logoutPortal() {
+    async function logoutPortal() {
       sessionStorage.removeItem('halenoor_student_user');
       sessionStorage.removeItem('halenoor_teacher_user');
       currentStudent = null;
       currentTeacher = null;
+      isAdminPreview = false;
+      if (portalAuth && portalAuth.currentUser) {
+        await portalAuth.signOut().catch(() => {});
+      }
       showToast("Logged out successfully.", "info");
       showView('portal-login-view');
     }
 
-    // ================= LOGGED-IN CREDENTIALS MODAL (USERNAME & PASSWORD) =================
+    // ================= LOGGED-IN CREDENTIALS MODAL (PASSWORD UPDATE) =================
     function openCredentialsModal() {
       document.getElementById('credentials-update-form')?.reset();
       const userEl = document.getElementById('modal-cred-username');
@@ -1935,67 +1749,28 @@
 
     document.getElementById('credentials-update-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const newUsername = normalizeHandle(document.getElementById('modal-cred-username').value);
       const p1 = document.getElementById('modal-new-password').value.trim();
       const p2 = document.getElementById('modal-confirm-password').value.trim();
 
-      if (!newUsername || newUsername.length < 3) {
-        showToast("Username must be at least 3 characters.", "error");
+      if (!p1 || p1.length < 6) {
+        showToast("New password must be at least 6 characters.", "error");
         return;
       }
-      if (p1 || p2) {
-        if (p1.length < 6) {
-          showToast("Password must be at least 6 characters.", "error");
-          return;
-        }
-        if (p1 !== p2) {
-          showToast("Passwords do not match.", "error");
-          return;
-        }
+      if (p1 !== p2) {
+        showToast("Passwords do not match.", "error");
+        return;
+      }
+      if (!portalAuth || !portalAuth.currentUser) {
+        showToast("Please sign in to your portal account to update password.", "error");
+        return;
       }
 
       try {
-        await ensurePortalAuth();
-        if (currentStudent) {
-          const taken = await isUsernameTaken('students', newUsername, currentStudent.id);
-          if (taken) {
-            showToast(`Username "${newUsername}" is already taken.`, "error");
-            return;
-          }
-          const updates = {
-            username: newUsername,
-            credentialsUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          };
-          if (p1) updates.password = p1;
-
-          await portalDb.collection('students').doc(currentStudent.id).update(updates);
-          currentStudent.username = newUsername;
-          if (p1) currentStudent.password = p1;
-          sessionStorage.setItem('halenoor_student_user', JSON.stringify(currentStudent));
-          renderStudentDashboard(currentStudent);
-          showToast("Student username & password updated successfully!", "success");
-        } else if (currentTeacher) {
-          const taken = await isUsernameTaken('teachers', newUsername, currentTeacher.id);
-          if (taken) {
-            showToast(`Username "${newUsername}" is already taken.`, "error");
-            return;
-          }
-          const updates = {
-            username: newUsername,
-            credentialsUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          };
-          if (p1) updates.password = p1;
-
-          await portalDb.collection('teachers').doc(currentTeacher.id).update(updates);
-          currentTeacher.username = newUsername;
-          if (p1) currentTeacher.password = p1;
-          sessionStorage.setItem('halenoor_teacher_user', JSON.stringify(currentTeacher));
-          await renderTeacherDashboard(currentTeacher);
-          showToast("Teacher username & password updated successfully!", "success");
-        }
+        await portalAuth.currentUser.updatePassword(p1);
+        showToast("Portal password updated successfully!", "success");
         closeModal('credentials-modal');
       } catch (err) {
-        showToast(formatFirestoreError(err, "Failed to update credentials."), "error");
+        showToast(formatFirestoreError(err, "Failed to update password."), "error");
       }
     });
 
@@ -2029,10 +1804,9 @@
       };
 
       try {
-        await ensurePortalAuth();
-        await portalDb.collection('students').doc(currentStudent.id).update(updates);
+        const db = activeDb || portalDb;
+        await db.collection('students').doc(currentStudent.id).update(updates);
         currentStudent = { ...currentStudent, ...updates };
-        sessionStorage.setItem('halenoor_student_user', JSON.stringify(currentStudent));
         renderStudentDashboard(currentStudent);
         closeModal('student-profile-edit-modal');
         showToast("Student profile updated successfully!", "success");
@@ -2073,10 +1847,9 @@
       };
 
       try {
-        await ensurePortalAuth();
-        await portalDb.collection('teachers').doc(currentTeacher.id).update(updates);
+        const db = activeDb || portalDb;
+        await db.collection('teachers').doc(currentTeacher.id).update(updates);
         currentTeacher = { ...currentTeacher, ...updates };
-        sessionStorage.setItem('halenoor_teacher_user', JSON.stringify(currentTeacher));
         await renderTeacherDashboard(currentTeacher);
         closeModal('teacher-profile-edit-modal');
         showToast("Teacher profile updated successfully!", "success");

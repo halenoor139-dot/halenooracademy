@@ -166,26 +166,143 @@ function listenToTeachers(callback) {
   return unsubscribe;
 }
 
+// Shared Portal Auth Provisioning Helpers (Firebase Auth without affecting Admin session)
+window._sessionPortalPasswords = window._sessionPortalPasswords || {};
+
+function normalizePortalHandle(val) {
+  return (val || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+}
+
+function buildPortalAuthEmail(role, username) {
+  const handle = normalizePortalHandle(username);
+  return handle ? `${handle}@${role}.halenoorquran.com` : '';
+}
+
+async function provisionPortalAuthUser(role, username, password, displayName) {
+  const cleanUser = normalizePortalHandle(username);
+  if (!cleanUser || cleanUser.length < 3) {
+    throw new Error("Username must be at least 3 characters (letters, numbers, dot, underscore).");
+  }
+  if (!password || password.length < 6) {
+    throw new Error("Password must be at least 6 characters for Firebase Authentication.");
+  }
+  if (typeof firebase === 'undefined' || typeof FIREBASE_CONFIG === 'undefined') {
+    throw new Error("Firebase SDK not initialized.");
+  }
+
+  const authEmail = buildPortalAuthEmail(role, cleanUser);
+  const secAppName = `SecPortalAuth_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const secApp = firebase.initializeApp(FIREBASE_CONFIG, secAppName);
+  try {
+    const userCred = await secApp.auth().createUserWithEmailAndPassword(authEmail, password);
+    if (displayName) {
+      await userCred.user.updateProfile({ displayName });
+    }
+    return { username: cleanUser, authUid: userCred.user.uid, authEmail };
+  } finally {
+    await secApp.delete().catch(() => {});
+  }
+}
+
+async function resolveTeacherAuthUid(teacherName) {
+  const nameLower = (teacherName || '').trim().toLowerCase();
+  if (!nameLower || nameLower === 'to be assigned') return '';
+
+  const list = (window.adminState && Array.isArray(window.adminState.teachers) && window.adminState.teachers.length)
+    ? window.adminState.teachers
+    : (await window.adminDb.collection(COLLECTIONS.TEACHERS).get()).docs.map(d => ({ id: d.id, ...d.data() }));
+
+  const firstWord = nameLower.split(' ')[0];
+  const match = list.find(t => {
+    const tn = (t.name || '').trim().toLowerCase();
+    return tn && (tn === nameLower || nameLower.includes(tn) || (firstWord && tn.includes(firstWord)));
+  });
+  return (match && match.authUid) ? match.authUid : '';
+}
+
+async function syncAssignedStudentsTeacherUid(teacherName, teacherAuthUid) {
+  if (!teacherName || !teacherAuthUid || !window.adminDb) return;
+  try {
+    const snap = await window.adminDb.collection(COLLECTIONS.STUDENTS).get();
+    const tn = teacherName.trim().toLowerCase();
+    const firstWord = tn.split(' ')[0];
+    const updates = [];
+    snap.forEach(doc => {
+      const s = doc.data();
+      const assigned = (s.assignedTeacher || '').trim().toLowerCase();
+      if (assigned && (assigned === tn || assigned.includes(tn) || (firstWord && assigned.includes(firstWord)))) {
+        if (s.assignedTeacherUid !== teacherAuthUid) {
+          updates.push(doc.ref.update({ assignedTeacherUid: teacherAuthUid }));
+        }
+      }
+    });
+    if (updates.length) await Promise.all(updates);
+  } catch (err) {
+    console.warn("Student teacher UID sync notice:", err);
+  }
+}
+
 async function addTeacher(teacherData) {
   if (!window.adminDb) throw new Error("Database not connected");
+  const { password, ...safeData } = teacherData;
+  const cleanUser = normalizePortalHandle(safeData.username || ('t.' + (safeData.name || 'teacher')));
+  safeData.username = cleanUser;
+
+  if (cleanUser && password) {
+    const provisioned = await provisionPortalAuthUser('teacher', cleanUser, password, safeData.name);
+    safeData.username = provisioned.username;
+    safeData.authUid = provisioned.authUid;
+    safeData.authEmail = provisioned.authEmail;
+  }
+
   const docRef = await window.adminDb.collection(COLLECTIONS.TEACHERS).add({
-    ...teacherData,
-    active: teacherData.active !== undefined ? teacherData.active : true,
-    rating: teacherData.rating || 5.0,
+    ...safeData,
+    active: safeData.active !== undefined ? safeData.active : true,
+    rating: safeData.rating || 5.0,
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   });
-  await logAdminActivity("Add Teacher", `Added teacher: ${teacherData.name}`);
+  if (password) {
+    window._sessionPortalPasswords[docRef.id] = password;
+  }
+  if (safeData.authUid) {
+    await syncAssignedStudentsTeacherUid(safeData.name, safeData.authUid);
+  }
+  await logAdminActivity("Add Teacher", `Added teacher: ${safeData.name}`);
   return docRef.id;
 }
 
 async function updateTeacher(id, teacherData) {
   if (!window.adminDb) throw new Error("Database not connected");
+  const { password, ...safeData } = teacherData;
+  if (safeData.username) {
+    safeData.username = normalizePortalHandle(safeData.username);
+  }
+
+  const existingSnap = await window.adminDb.collection(COLLECTIONS.TEACHERS).doc(id).get();
+  const existing = existingSnap.exists ? existingSnap.data() : {};
+  const targetUser = safeData.username || existing.username;
+
+  if (password && targetUser && (!existing.authUid || (safeData.username && safeData.username !== existing.username))) {
+    const provisioned = await provisionPortalAuthUser('teacher', targetUser, password, safeData.name || existing.name);
+    safeData.username = provisioned.username;
+    safeData.authUid = provisioned.authUid;
+    safeData.authEmail = provisioned.authEmail;
+    window._sessionPortalPasswords[id] = password;
+  }
+
   await window.adminDb.collection(COLLECTIONS.TEACHERS).doc(id).update({
-    ...teacherData,
+    ...safeData,
+    password: firebase.firestore.FieldValue.delete(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   });
-  await logAdminActivity("Update Teacher", `Updated teacher: ${teacherData.name || id}`);
+
+  const finalAuthUid = safeData.authUid || existing.authUid;
+  const finalName = safeData.name || existing.name;
+  if (finalAuthUid && finalName) {
+    await syncAssignedStudentsTeacherUid(finalName, finalAuthUid);
+  }
+  await logAdminActivity("Update Teacher", `Updated teacher: ${safeData.name || id}`);
 }
 
 async function deleteTeacher(id, name) {
@@ -222,23 +339,61 @@ function listenToStudents(callback) {
 
 async function addStudent(studentData) {
   if (!window.adminDb) throw new Error("Database not connected");
+  const { password, ...safeData } = studentData;
+  const cleanUser = normalizePortalHandle(safeData.username || safeData.studentName);
+  safeData.username = cleanUser;
+
+  if (cleanUser && password) {
+    const provisioned = await provisionPortalAuthUser('student', cleanUser, password, safeData.studentName);
+    safeData.username = provisioned.username;
+    safeData.authUid = provisioned.authUid;
+    safeData.authEmail = provisioned.authEmail;
+  }
+
+  safeData.assignedTeacherUid = await resolveTeacherAuthUid(safeData.assignedTeacher);
+
   const docRef = await window.adminDb.collection(COLLECTIONS.STUDENTS).add({
-    ...studentData,
-    status: studentData.status || "Active",
+    ...safeData,
+    status: safeData.status || "Active",
     enrolledAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   });
-  await logAdminActivity("Add Student", `Enrolled student: ${studentData.studentName}`);
+  if (password) {
+    window._sessionPortalPasswords[docRef.id] = password;
+  }
+  await logAdminActivity("Add Student", `Enrolled student: ${safeData.studentName}`);
   return docRef.id;
 }
 
 async function updateStudent(id, studentData) {
   if (!window.adminDb) throw new Error("Database not connected");
+  const { password, ...safeData } = studentData;
+  if (safeData.username) {
+    safeData.username = normalizePortalHandle(safeData.username);
+  }
+
+  const existingSnap = await window.adminDb.collection(COLLECTIONS.STUDENTS).doc(id).get();
+  const existing = existingSnap.exists ? existingSnap.data() : {};
+  const targetUser = safeData.username || existing.username;
+
+  if (password && targetUser && (!existing.authUid || (safeData.username && safeData.username !== existing.username))) {
+    const provisioned = await provisionPortalAuthUser('student', targetUser, password, safeData.studentName || existing.studentName);
+    safeData.username = provisioned.username;
+    safeData.authUid = provisioned.authUid;
+    safeData.authEmail = provisioned.authEmail;
+    window._sessionPortalPasswords[id] = password;
+  }
+
+  if (safeData.assignedTeacher !== undefined) {
+    safeData.assignedTeacherUid = await resolveTeacherAuthUid(safeData.assignedTeacher);
+  }
+
   await window.adminDb.collection(COLLECTIONS.STUDENTS).doc(id).update({
-    ...studentData,
+    ...safeData,
+    password: firebase.firestore.FieldValue.delete(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   });
-  await logAdminActivity("Update Student", `Updated student record: ${studentData.studentName || id}`);
+  await logAdminActivity("Update Student", `Updated student record: ${safeData.studentName || id}`);
 }
 
 async function deleteStudent(id, name) {
@@ -302,17 +457,23 @@ async function scheduleTrialClass(id, scheduleData) {
 async function convertLeadToStudent(leadId, leadData, extraStudentData = {}) {
   if (!window.adminDb) throw new Error("Database not connected");
   
-  // 1. Create student document with auto-generated portal login credentials
+  // 1. Create student document with auto-generated Firebase Auth portal credentials
   const baseName = (leadData.studentName || leadData.name || "student").toLowerCase().replace(/[^a-z0-9]/g, '') || 'student';
-  const generatedUsername = extraStudentData.username || (baseName + Math.floor(10 + Math.random() * 90));
+  const generatedUsername = normalizePortalHandle(extraStudentData.username || (baseName + Math.floor(10 + Math.random() * 90)));
   const generatedPassword = extraStudentData.password || ('Quran@' + Math.floor(1000 + Math.random() * 9000));
+  const studentName = leadData.studentName || leadData.name || "Student";
+  const assignedTeacher = extraStudentData.assignedTeacher || leadData.assignedTeacher || "To be assigned";
+
+  const provisioned = await provisionPortalAuthUser('student', generatedUsername, generatedPassword, studentName);
+  const assignedTeacherUid = await resolveTeacherAuthUid(assignedTeacher);
 
   const studentDoc = {
-    studentName: leadData.studentName || leadData.name || "Student",
+    studentName,
     parentName: leadData.parentName || "",
     age: leadData.age || "",
     enrolledCourse: leadData.course || "Noorani Qaida",
-    assignedTeacher: extraStudentData.assignedTeacher || leadData.assignedTeacher || "To be assigned",
+    assignedTeacher,
+    assignedTeacherUid,
     whatsappNumber: leadData.whatsappNumber || leadData.whatsapp || "",
     email: leadData.email || "",
     country: leadData.country || "International",
@@ -322,13 +483,15 @@ async function convertLeadToStudent(leadId, leadData, extraStudentData = {}) {
     monthlyFee: extraStudentData.monthlyFee || 45,
     currency: extraStudentData.currency || "USD",
     status: "Active",
-    username: generatedUsername,
-    password: generatedPassword,
+    username: provisioned.username,
+    authUid: provisioned.authUid,
+    authEmail: provisioned.authEmail,
     notes: `Converted from Free Trial Lead (ID: ${leadId}). Notes: ${leadData.notes || 'None'}`,
     enrolledAt: firebase.firestore.FieldValue.serverTimestamp()
   };
 
   const studentRef = await window.adminDb.collection(COLLECTIONS.STUDENTS).add(studentDoc);
+  window._sessionPortalPasswords[studentRef.id] = generatedPassword;
 
   // 2. Mark lead as converted
   await window.adminDb.collection(COLLECTIONS.ENROLLMENTS).doc(leadId).update({
@@ -1036,26 +1199,62 @@ async function deleteAdminUser(id, email) {
 // -------------------------------------------------------------
 // CREDENTIALS SET/RESET OPERATIONS (STUDENTS & TEACHERS)
 // -------------------------------------------------------------
-async function updateStudentCredentials(id, { username, password }) {
+async function updatePortalCredentials(collectionName, role, id, { username, password }) {
   if (!window.adminDb) throw new Error("Database not connected");
+  const docRef = window.adminDb.collection(collectionName).doc(id);
+  const snap = await docRef.get();
+  if (!snap.exists) throw new Error("Record not found.");
+
+  const existing = snap.data() || {};
+  const cleanUser = normalizePortalHandle(username);
+  if (!cleanUser || cleanUser.length < 3) {
+    throw new Error("Username must be at least 3 characters.");
+  }
+
   const updates = {
-    username: (username || '').trim(),
-    password: (password || '').trim(),
+    username: cleanUser,
+    password: firebase.firestore.FieldValue.delete(),
     credentialsUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
   };
-  await window.adminDb.collection(COLLECTIONS.STUDENTS).doc(id).update(updates);
-  await logAdminActivity("Student Credentials", `Updated login credentials for student ID: ${id}`);
+
+  const usernameChanged = existing.username && normalizePortalHandle(existing.username) !== cleanUser;
+  const displayName = existing.studentName || existing.name || cleanUser;
+
+  if (!existing.authUid || usernameChanged) {
+    if (!password || password.length < 6) {
+      throw new Error("Please enter a password (min 6 characters) to activate Firebase Auth login.");
+    }
+    try {
+      const provisioned = await provisionPortalAuthUser(role, cleanUser, password, displayName);
+      updates.authUid = provisioned.authUid;
+      updates.authEmail = provisioned.authEmail;
+    } catch (authErr) {
+      if (authErr && authErr.code === 'auth/email-already-in-use') {
+        throw new Error(`Username "${cleanUser}" is already registered in Firebase Auth. Please pick a unique username (e.g. ${cleanUser}2).`);
+      }
+      throw authErr;
+    }
+    window._sessionPortalPasswords[id] = password;
+  } else if (password) {
+    throw new Error(`@${cleanUser} already has an active Firebase Auth login. To reset password from Admin, assign a fresh username (e.g. ${cleanUser}2) with the new password, or let the user change it inside their portal.`);
+  }
+
+  await docRef.update(updates);
+  if (role === 'teacher' && (updates.authUid || existing.authUid)) {
+    await syncAssignedStudentsTeacherUid(existing.name, updates.authUid || existing.authUid);
+  }
+  await logAdminActivity(
+    role === 'student' ? "Student Credentials" : "Teacher Credentials",
+    `Updated Firebase Auth login (@${cleanUser}) for ${role} ID: ${id}`
+  );
 }
 
-async function updateTeacherCredentials(id, { username, password }) {
-  if (!window.adminDb) throw new Error("Database not connected");
-  const updates = {
-    username: (username || '').trim(),
-    password: (password || '').trim(),
-    credentialsUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  };
-  await window.adminDb.collection(COLLECTIONS.TEACHERS).doc(id).update(updates);
-  await logAdminActivity("Teacher Credentials", `Updated login credentials for teacher ID: ${id}`);
+async function updateStudentCredentials(id, creds) {
+  return updatePortalCredentials(COLLECTIONS.STUDENTS, 'student', id, creds);
+}
+
+async function updateTeacherCredentials(id, creds) {
+  return updatePortalCredentials(COLLECTIONS.TEACHERS, 'teacher', id, creds);
 }
 
 // Export functions to window

@@ -477,7 +477,10 @@ function editTeacherModal(id) {
   if (wEl) wEl.value = t.whatsappNumber || '';
   if (eEl) eEl.value = t.email || '';
   if (uEl) uEl.value = t.username || ('t.' + t.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-  if (pEl) pEl.value = t.password || '';
+  if (pEl) {
+    pEl.value = '';
+    pEl.placeholder = t.authUid ? 'Linked in Firebase Auth (leave blank to keep)' : 'Set password (min 6 chars) to enable Portal login';
+  }
 
   openModal('teacher-form-modal');
 }
@@ -620,7 +623,10 @@ function editStudentModal(id) {
   const uEl = document.getElementById('student-username-input');
   const pEl = document.getElementById('student-password-input');
   if (uEl) uEl.value = s.username || s.studentName.toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (pEl) pEl.value = s.password || '';
+  if (pEl) {
+    pEl.value = '';
+    pEl.placeholder = s.authUid ? 'Linked in Firebase Auth (leave blank to keep)' : 'Set password (min 6 chars) to enable Portal login';
+  }
 
   openModal('student-form-modal');
 }
